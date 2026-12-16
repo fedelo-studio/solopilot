@@ -2,21 +2,11 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { SHORTCUT_ROUTES as ROUTES } from "./nav";
 
 /** "g d", "g c", "g p", … sequence navigation à la GitHub/Linear.
  *  Listens for a 'g' tap followed (within 700ms) by a single key.
  *  Disabled while focus is in a text field. */
-const ROUTES: Record<string, string> = {
-  d: "/dashboard",
-  c: "/cashflow",
-  p: "/pipeline",
-  f: "/factures",
-  r: "/rapports",
-  s: "/parametres",
-  a: "/alertes",
-  t: "/temps",
-  e: "/equipe",
-};
 
 export function KeyboardNav() {
   const router = useRouter();

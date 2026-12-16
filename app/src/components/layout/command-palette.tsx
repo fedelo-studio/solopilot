@@ -3,23 +3,16 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Users,
-  UsersRound,
-  TrendingUp,
-  FolderKanban,
-  Receipt,
-  FileSignature,
-  Plus,
-  LayoutDashboard,
-  LineChart,
-  CreditCard,
-  Wallet,
-  Settings,
-  Banknote,
-  Bell,
-  BarChart3,
-  Clock,
-} from "lucide-react";
+  UsersIcon,
+  HandshakeIcon,
+  FolderSimpleIcon,
+  ReceiptIcon,
+  FileTextIcon,
+  PlusIcon,
+  GearSixIcon,
+  type Icon,
+} from "@phosphor-icons/react";
+import { NAV_SPACES, SETTINGS_HREF } from "./nav";
 import {
   CommandDialog,
   CommandEmpty,
@@ -39,12 +32,12 @@ import {
 } from "@/components/ui/dialog";
 import { searchIndex, type SearchHit, type SearchHitKind } from "@/app/actions/search";
 
-const KIND_ICON: Record<SearchHitKind, typeof Users> = {
-  client: Users,
-  deal: TrendingUp,
-  project: FolderKanban,
-  invoice: Receipt,
-  quote: FileSignature,
+const KIND_ICON: Record<SearchHitKind, Icon> = {
+  client: UsersIcon,
+  deal: HandshakeIcon,
+  project: FolderSimpleIcon,
+  invoice: ReceiptIcon,
+  quote: FileTextIcon,
 };
 
 const KIND_LABEL: Record<SearchHitKind, string> = {
@@ -55,28 +48,22 @@ const KIND_LABEL: Record<SearchHitKind, string> = {
   quote: "Devis",
 };
 
-const QUICK_ACTIONS = [
-  { label: "Tableau de bord", href: "/dashboard", icon: LayoutDashboard, shortcut: "g d" },
-  { label: "Cashflow", href: "/cashflow", icon: LineChart, shortcut: "g c" },
-  { label: "Rapports", href: "/rapports", icon: BarChart3, shortcut: "g r" },
-  { label: "Alertes", href: "/alertes", icon: Bell },
-  { label: "Pipeline", href: "/pipeline", icon: TrendingUp, shortcut: "g p" },
-  { label: "Devis", href: "/devis", icon: FileSignature },
-  { label: "Clients", href: "/clients", icon: Users },
-  { label: "Projets", href: "/projets", icon: FolderKanban },
-  { label: "Temps", href: "/temps", icon: Clock, shortcut: "g t" },
-  { label: "Équipe", href: "/equipe", icon: UsersRound, shortcut: "g e" },
-  { label: "Factures", href: "/factures", icon: Receipt, shortcut: "g f" },
-  { label: "Dépenses", href: "/depenses", icon: CreditCard },
-  { label: "Budgets", href: "/budgets", icon: Wallet },
-  { label: "Comptes", href: "/comptes", icon: Banknote },
-  { label: "Paramètres", href: "/parametres", icon: Settings, shortcut: "g s" },
+const QUICK_ACTIONS: Array<{ label: string; href: string; icon: Icon; shortcut?: string }> = [
+  ...NAV_SPACES.flatMap((space) =>
+    space.items.map((i) => ({
+      label: i.label,
+      href: i.href,
+      icon: i.icon,
+      shortcut: i.shortcut ? `g ${i.shortcut}` : undefined,
+    })),
+  ),
+  { label: "Réglages", href: SETTINGS_HREF, icon: GearSixIcon, shortcut: "g s" },
 ];
 
 const CREATE_ACTIONS = [
-  { label: "Nouveau devis", href: "/devis/nouveau", icon: Plus },
-  { label: "Nouvelle facture", href: "/factures/nouvelle", icon: Plus },
-  { label: "Importer un CSV bancaire", href: "/comptes/import", icon: Plus },
+  { label: "Nouveau devis", href: "/devis/nouveau", icon: PlusIcon },
+  { label: "Nouvelle facture", href: "/factures/nouvelle", icon: PlusIcon },
+  { label: "Importer un CSV bancaire", href: "/comptes/import", icon: PlusIcon },
 ];
 
 interface Props {
@@ -128,7 +115,7 @@ export function CommandPalette({ open, onOpenChange }: Props) {
             const Icon = a.icon;
             return (
               <CommandItem key={a.href} onSelect={() => go(a.href)} value={a.label}>
-                <Icon className="text-muted-foreground" />
+                <Icon size={18} weight="light" className="text-muted-foreground" />
                 <span>{a.label}</span>
               </CommandItem>
             );
@@ -142,7 +129,7 @@ export function CommandPalette({ open, onOpenChange }: Props) {
             const Icon = a.icon;
             return (
               <CommandItem key={a.href} onSelect={() => go(a.href)} value={a.label}>
-                <Icon className="text-muted-foreground" />
+                <Icon size={18} weight="light" className="text-muted-foreground" />
                 <span>{a.label}</span>
                 {a.shortcut ? <CommandShortcut>{a.shortcut}</CommandShortcut> : null}
               </CommandItem>
@@ -162,7 +149,7 @@ export function CommandPalette({ open, onOpenChange }: Props) {
                   value={`${hit.title} ${hit.subtitle ?? ""}`}
                   onSelect={() => go(hit.href)}
                 >
-                  <Icon className="text-muted-foreground" />
+                  <Icon size={18} weight="light" className="text-muted-foreground" />
                   <div className="flex min-w-0 flex-col">
                     <span className="truncate">{hit.title}</span>
                     {hit.subtitle ? (

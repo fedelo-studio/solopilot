@@ -3,160 +3,177 @@
 @tailwind utilities;
 
 /* ============================================================
-   SoloPilot — visual language by Fedelo Studio
-   - Strawford (display) + JetBrains Mono (meta / numerals)
-   - Light is the default mode; .dark overrides per shadcn pattern
-   - Accent --hot = #ff4a1c (Fedelo brand orange), used sparingly
-   - Calm, editorial, table-friendly. Less is more.
-   Source of truth: fedelo.studio/design-system/tokens.css
+   Pilote : l'outil de pilotage de Fedelo Studio.
+   Habillé avec Fedelo Outils, le design system des outils internes
+   (repo fedelo.studio.designsystem, dossier outils/). Les valeurs
+   ci-dessous recopient outils/css/outils-tokens.css en HSL pour les
+   composants shadcn ; la collection de variables Figma « Outils »
+   (fichier fedelo.studio — DS) porte les mêmes valeurs.
+
+   - Strawford seule : Light pour lire, Regular pour opérer, Medium
+     au maximum. Pas de chasse fixe : chiffres en tabular-nums.
+   - Clair par défaut, sombre par .dark. Rail noir dans les deux.
+   - Un seul accent, l'orange #ff4a1c, qui veut dire « à toi d'agir ».
+     Sur l'orange, l'encre est noire.
+   - Cartes sans contour, mouvement en transform et opacity, aucune
+     boucle au repos.
    ============================================================ */
 
 @layer base {
   :root {
-    /* ─── Brand-neutral surfaces & ink ─── */
-    --background: 0 0% 98%;             /* #fafafa — page */
-    --foreground: 0 0% 2%;              /* #050505 — ink */
-
-    --card: 0 0% 100%;                  /* #ffffff — surface */
-    --card-foreground: 0 0% 2%;
+    /* Fonds : canvas derrière les panneaux, panneau, carte, creux */
+    --canvas: 60 8% 90.2%;              /* #e8e8e4 */
+    --background: 60 10% 96.1%;         /* #f6f6f4 panneau */
+    --foreground: 0 0% 3.1%;            /* #080808 */
+    --card: 0 0% 100%;                  /* #ffffff */
+    --card-foreground: 0 0% 3.1%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 2%;
+    --popover-foreground: 0 0% 3.1%;
 
-    /* shadcn semantic neutrals, derived from the Fedelo palette */
-    --primary: 0 0% 2%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 2%;
+    /* Commande principale : pilule noire */
+    --primary: 0 0% 3.1%;
+    --primary-foreground: 60 10% 96.1%;
+    --secondary: 60 8.6% 93.1%;         /* #efefec creux */
+    --secondary-foreground: 0 0% 3.1%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 38%;
-    --accent: 0 0% 94%;
-    --accent-foreground: 0 0% 2%;
+    --muted: 60 8.6% 93.1%;
+    --muted-foreground: 60 3.1% 37.6%;  /* #63635d ink-3, passe 4,5:1 */
+    --ink-2: 60 3.3% 29.6%;             /* #4e4e49 */
+    --accent: 60 8% 90.2%;              /* #e8e8e4 survol */
+    --accent-foreground: 0 0% 3.1%;
 
-    --destructive: 11 100% 55%;         /* aligned with --hot */
+    --destructive: 355 60% 49%;         /* #c8323f */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 92%;                 /* ≈ rgba(10,10,10,.08) */
-    --input: 0 0% 88%;
-    --ring: 11 100% 55%;
+    --border: 60 3.4% 88.6%;            /* filet 8 % */
+    --input: 60 2.3% 83.1%;             /* filet 14 % */
+    --ring: 0 0% 3.1%;                  /* anneau clavier noir */
 
-    /* ─── Brand accent — Fedelo "hot" orange ─── */
-    --hot: 11 100% 55%;                 /* #ff4a1c */
-    --hot-foreground: 0 0% 100%;
-    --hot-soft: 11 100% 95%;
+    /* L'accent : « à toi d'agir ». Encre noire dessus. */
+    --hot: 12 100% 55.5%;               /* #ff4a1c */
+    --hot-foreground: 0 0% 3.1%;
+    --hot-soft: 16 100% 95.5%;          /* #ffeee8 */
+    --hot-ink: 13 83.6% 35.9%;          /* #a8300f, texte sur hot-soft */
 
-    /* ─── Financial semantics — Fedelo editorial restraint
-     * Calm, desaturated tones. Soft variants are near-white tints, NOT pastel
-     * candy washes. Only --hot is a true brand colour; every other status uses
-     * a sophisticated, low-saturation hue closer to ink than to a primary. */
+    /* Rail : noir dans les deux thèmes */
+    --rail: 0 0% 3.1%;
+    --rail-ink: 60 10% 96.1%;
+    --rail-ink-2: 60 2.5% 53.3%;
+    --rail-active: 60 3.3% 11.8%;
 
-    /* CONFIRMED — deep teal: cash that's already real */
-    --confirmed: 172 48% 30%;           /* #28746a — restrained teal */
+    /* États : la couleur porte le texte (ink), la pastille le fond (soft).
+     * Confirmé = vert, probable = encre 2, hypothétique = encre 3. */
+    --confirmed: 156 53.8% 22.9%;
     --confirmed-foreground: 0 0% 100%;
-    --confirmed-soft: 170 22% 96%;      /* barely-tinted teal wash */
-    --confirmed-line: 170 28% 86%;      /* hair-thin border */
+    --confirmed-soft: 148 31.7% 92%;
+    --confirmed-line: 157 28.4% 84.1%;
 
-    /* PROBABLE — slate indigo: weighted forecast */
-    --probable: 222 32% 42%;            /* #495a7e — sophisticated slate */
+    --probable: 60 3.3% 29.6%;
     --probable-foreground: 0 0% 100%;
-    --probable-soft: 222 24% 96%;
-    --probable-line: 222 26% 88%;
+    --probable-soft: 60 8.6% 93.1%;
+    --probable-line: 60 3.4% 88.6%;
 
-    /* HYPOTHETICAL — true neutral, no tint */
-    --hypothetical: 0 0% 38%;           /* #616161 */
+    --hypothetical: 60 3.1% 37.6%;
     --hypothetical-foreground: 0 0% 100%;
-    --hypothetical-soft: 0 0% 96%;
-    --hypothetical-line: 0 0% 90%;
+    --hypothetical-soft: 60 8.6% 93.1%;
+    --hypothetical-line: 60 3.4% 88.6%;
 
-    /* WARNING — warm ochre, not banana yellow */
-    --warning: 30 65% 40%;              /* #a86a25 — editorial ochre */
+    --warning: 39 84.8% 25.9%;
     --warning-foreground: 0 0% 100%;
-    --warning-soft: 32 45% 96%;
-    --warning-line: 32 45% 88%;
+    --warning-soft: 42 70.8% 90.6%;
+    --warning-line: 39 63.9% 85.9%;
 
-    /* DANGER — deep crimson, distinct from the brand orange */
-    --danger: 4 62% 44%;                /* #b73a2e — refined red */
+    --danger: 354 64.2% 33.9%;
     --danger-foreground: 0 0% 100%;
-    --danger-soft: 4 50% 97%;
-    --danger-line: 4 50% 90%;
+    --danger-soft: 357 64.7% 93.3%;
+    --danger-line: 355 56.9% 87.3%;
 
-    /* ─── Geometry ─── */
-    --radius: 0.75rem;                  /* 12px — editorial, not playful */
+    /* Rayons concentriques (outils : xs 6, sm 10, md 14, lg 20, xl 24) */
+    --radius: 14px;
 
-    /* ─── Typography ─── */
+    /* Type : Strawford seule. --font-mono reste pour les anciens appels
+     * mais pointe sur Strawford ; les chiffres passent en tabular-nums. */
     --font-sans: var(--font-strawford), "Strawford", -apple-system,
                  BlinkMacSystemFont, system-ui, sans-serif;
-    --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace,
-                 SFMono-Regular, Menlo, monospace;
+    --font-mono: var(--font-sans);
 
-    /* ─── Motion (Fedelo signature ease) ─── */
+    /* Mouvement */
     --ease-out:  cubic-bezier(0.2, 0.7, 0.2, 1);
     --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
-    --t-fast: 150ms;
-    --t-base: 250ms;
-    --t-slow: 400ms;
+    --t-fast: 110ms;
+    --t-base: 180ms;
+    --t-slow: 320ms;
+
+    --shadow-panel: 0 1px 1px rgba(8, 8, 8, .03), 0 6px 16px -6px rgba(8, 8, 8, .06), 0 24px 48px -24px rgba(8, 8, 8, .10);
+    --shadow-card: 0 1px 2px rgba(8, 8, 8, .04), 0 4px 12px -4px rgba(8, 8, 8, .06);
+    --shadow-pop: 0 2px 4px rgba(8, 8, 8, .06), 0 16px 40px -8px rgba(8, 8, 8, .18);
   }
 
   .dark {
-    /* Mirror of Fedelo .theme-dark — surface-level, calm */
-    --background: 0 0% 3%;              /* #080808 */
-    --foreground: 60 6% 96%;            /* #f5f5f2 */
+    --canvas: 0 0% 3.1%;
+    --background: 60 2.9% 6.9%;
+    --foreground: 60 10% 96.1%;
+    --card: 60 2.2% 8.8%;
+    --card-foreground: 60 10% 96.1%;
+    --popover: 60 2.2% 8.8%;
+    --popover-foreground: 60 10% 96.1%;
 
-    --card: 0 0% 9%;                    /* #161616 */
-    --card-foreground: 60 6% 96%;
-    --popover: 0 0% 7%;
-    --popover-foreground: 60 6% 96%;
+    --primary: 60 10% 96.1%;
+    --primary-foreground: 0 0% 3.1%;
+    --secondary: 60 4.3% 4.5%;
+    --secondary-foreground: 60 10% 96.1%;
 
-    --primary: 60 6% 96%;
-    --primary-foreground: 0 0% 3%;
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 60 6% 96%;
+    --muted: 60 4.3% 4.5%;
+    --muted-foreground: 60 2.9% 59.2%;
+    --ink-2: 60 4.1% 71.4%;
+    --accent: 60 3.3% 11.8%;
+    --accent-foreground: 60 10% 96.1%;
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 60 4% 65%;
-    --accent: 0 0% 14%;
-    --accent-foreground: 60 6% 96%;
-
-    --destructive: 11 100% 60%;
+    --destructive: 355 60% 49%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 60 6% 14%;
-    --input: 60 6% 16%;
-    --ring: 11 100% 60%;
+    --border: 60 1.4% 13.9%;
+    --input: 60 1% 19.4%;
+    --ring: 60 10% 96.1%;
 
-    --hot: 11 100% 60%;
-    --hot-foreground: 0 0% 100%;
-    --hot-soft: 11 60% 18%;
+    --hot: 12 100% 55.5%;
+    --hot-foreground: 0 0% 3.1%;
+    --hot-soft: 15 61.4% 11.2%;
+    --hot-ink: 14 100% 70%;
 
-    /* Dark mode mirrors the same editorial restraint —
-     * desaturated text, near-ink soft surfaces, faint borders. */
-    --confirmed: 172 42% 60%;
-    --confirmed-foreground: 0 0% 8%;
-    --confirmed-soft: 172 22% 11%;
-    --confirmed-line: 172 22% 22%;
+    --rail: 60 4.3% 4.5%;
+    --rail-active: 60 3.3% 11.8%;
 
-    --probable: 222 38% 70%;
-    --probable-foreground: 0 0% 8%;
-    --probable-soft: 222 22% 12%;
-    --probable-line: 222 22% 24%;
+    --confirmed: 153 39.4% 63.1%;
+    --confirmed-foreground: 0 0% 3.1%;
+    --confirmed-soft: 153 38.5% 10.2%;
+    --confirmed-line: 150 16.7% 21.2%;
 
-    --hypothetical: 0 0% 65%;
-    --hypothetical-foreground: 0 0% 8%;
-    --hypothetical-soft: 0 0% 12%;
-    --hypothetical-line: 0 0% 22%;
+    --probable: 60 4.1% 71.4%;
+    --probable-foreground: 0 0% 3.1%;
+    --probable-soft: 60 4.3% 4.5%;
+    --probable-line: 60 1.4% 13.9%;
 
-    --warning: 30 70% 64%;
-    --warning-foreground: 0 0% 8%;
-    --warning-soft: 30 22% 12%;
-    --warning-line: 30 22% 22%;
+    --hypothetical: 60 2.9% 59.2%;
+    --hypothetical-foreground: 0 0% 3.1%;
+    --hypothetical-soft: 60 4.3% 4.5%;
+    --hypothetical-line: 60 1.4% 13.9%;
 
-    --danger: 4 65% 62%;
-    --danger-foreground: 0 0% 100%;
-    --danger-soft: 4 25% 12%;
-    --danger-line: 4 25% 24%;
+    --warning: 41 73.5% 64.5%;
+    --warning-foreground: 0 0% 3.1%;
+    --warning-soft: 41 68% 9.8%;
+    --warning-line: 42 31.5% 21.2%;
+
+    --danger: 355 77.1% 74.3%;
+    --danger-foreground: 0 0% 3.1%;
+    --danger-soft: 352 50.8% 12%;
+    --danger-line: 355 21.3% 23.9%;
+
+    --shadow-panel: 0 0 0 1px rgba(245, 245, 242, .04), 0 24px 48px -24px rgba(0, 0, 0, .7);
+    --shadow-card: 0 0 0 1px rgba(245, 245, 242, .03);
+    --shadow-pop: 0 0 0 1px rgba(245, 245, 242, .06), 0 16px 40px -8px rgba(0, 0, 0, .8);
   }
 }
-
 @layer base {
   * {
     @apply border-border;
@@ -177,14 +194,14 @@
   }
 
   ::selection {
-    background: hsl(var(--hot) / 0.85);
-    color: hsl(var(--hot-foreground));
+    background: hsl(var(--hot));
+    color: hsl(var(--hot-foreground));   /* encre noire sur l'orange */
   }
 
   /* ─── Display & headings — Fedelo type system ─── */
   .t-display {
     font-family: var(--font-sans);
-    font-weight: 400;
+    font-weight: 300;
     font-size: clamp(48px, 6vw + 16px, 72px);
     line-height: 1;
     letter-spacing: -0.04em;
@@ -213,30 +230,32 @@
     letter-spacing: -0.01em;
   }
 
-  /* ─── Numerals — tabular, mono-tinged for the cockpit ─── */
+  /* ─── Chiffres : Strawford en tabular-nums, jamais de chasse fixe ─── */
   .num {
     font-feature-settings: "tnum", "lnum", "ss01";
     font-variant-numeric: tabular-nums;
   }
   .money {
-    font-family: var(--font-mono);
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-weight: 400;
     font-feature-settings: "tnum", "lnum";
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
   }
 
-  /* ─── Mono eyebrow / caption (Fedelo signature meta) ─── */
+  /* ─── Eyebrow : capitales espacées, réservées au fil d'Ariane et aux
+   *     en-têtes de colonne (outils : 12 / 16, Medium, +8 %) ─── */
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;        /* 11px */
-    line-height: 1.2;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;          /* 12px */
+    font-weight: 500;
+    line-height: 1.33;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: hsl(var(--muted-foreground));
   }
   .eyebrow-hot {
-    color: hsl(var(--hot));
+    color: hsl(var(--hot-ink));
   }
   .eyebrow-led::before {
     content: "";
@@ -248,21 +267,21 @@
     background: hsl(var(--hot));
   }
   .caption {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;        /* 13px, méta */
     line-height: 1.2;
     color: hsl(var(--muted-foreground));
   }
   /* Tiny meta tier — for kbd, row hints, micro-annotations.
    * Replaces ad-hoc `text-[10px]` / `text-[11px]` usage. */
   .t-meta {
-    font-size: 0.6875rem;        /* 11px */
+    font-size: 0.8125rem;        /* 13px : rien de courant plus petit */
     line-height: 1.2;
     color: hsl(var(--muted-foreground));
   }
   .t-meta-num {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
     color: hsl(var(--muted-foreground));
@@ -274,14 +293,11 @@
     gap: 0.125rem;
     height: 1.25rem;
     padding: 0 0.375rem;
-    border-radius: 0.25rem;
-    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
     background: hsl(var(--muted));
-    font-family: var(--font-mono);
-    font-size: 0.625rem;         /* 10px */
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;          /* 12px */
+    font-weight: 400;
     color: hsl(var(--muted-foreground));
     user-select: none;
   }
@@ -302,7 +318,7 @@
     border-radius: 999px;
   }
 
-  /* ─── Live indicator — hot pulse ─── */
+  /* ─── Point d'état : fixe, aucune boucle au repos ─── */
   .live-dot {
     position: relative;
     display: inline-block;
@@ -310,19 +326,6 @@
     height: 6px;
     border-radius: 999px;
     background-color: hsl(var(--hot));
-  }
-  .live-dot::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    border-radius: 999px;
-    background-color: hsl(var(--hot) / 0.45);
-    animation: live-pulse 1.6s ease-out infinite;
-  }
-  @keyframes live-pulse {
-    0%   { transform: scale(0.8); opacity: 0.7; }
-    80%  { transform: scale(2.4); opacity: 0; }
-    100% { transform: scale(2.4); opacity: 0; }
   }
 
   /* ─── Skeleton shimmer ─── */
@@ -354,12 +357,15 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  /* ─── Hot glow — for primary CTAs ─── */
+  /* ─── Ancien halo orange : retiré (pas de lueur orange). Garde le nom
+   *     pour les anciens appels, ombre de panneau neutre. ─── */
   .glow-brand {
-    box-shadow:
-      0 0 0 1px hsl(var(--hot) / 0.20),
-      0 12px 32px -10px hsl(var(--hot) / 0.45);
+    box-shadow: var(--shadow-card);
   }
+
+  /* ─── Coque Pilote ─── */
+  .shadow-panel { box-shadow: var(--shadow-panel); }
+  .shadow-pop { box-shadow: var(--shadow-pop); }
 
   /* NOTE: The Fedelo CTA pill and ghost-pill button styles previously lived here
    * as standalone CSS classes. They have been consolidated into the shadcn
@@ -384,7 +390,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .live-dot::after,
     .skeleton,
     .enter-fade,
     .enter-fade-delayed {

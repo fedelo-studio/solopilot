@@ -1,10 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bell, Search, Plus, ChevronDown, LogOut, Settings, HelpCircle } from "lucide-react";
+import {
+  BellIcon,
+  MagnifyingGlassIcon,
+  PlusIcon,
+  CaretDownIcon,
+  SignOutIcon,
+  GearSixIcon,
+  QuestionIcon,
+} from "@phosphor-icons/react";
+import { usePathname } from "next/navigation";
+import { NAV_SPACES, isActive, SETTINGS_HREF } from "./nav";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "./theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { MobileNav } from "./mobile-nav";
 import { CommandPalette } from "./command-palette";
@@ -24,6 +33,15 @@ interface TopbarProps {
 
 export function Topbar({ companyName, ownerName }: TopbarProps) {
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const pathname = usePathname();
+  const crumb = (() => {
+    if (isActive(pathname, SETTINGS_HREF)) return { space: "Réglages", page: "" };
+    for (const space of NAV_SPACES) {
+      const item = space.items.find((i) => isActive(pathname, i.href));
+      if (item) return { space: space.label, page: item.label };
+    }
+    return null;
+  })();
   const [isMac, setIsMac] = useState(true);
 
   useEffect(() => {
@@ -66,38 +84,49 @@ export function Topbar({ companyName, ownerName }: TopbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md md:px-6">
+      <header className="flex h-16 items-center gap-3 border-b border-border px-4 md:px-6">
         <MobileNav />
+
+        {crumb ? (
+          <nav aria-label="Fil d’Ariane" className="hidden min-w-0 items-center gap-1.5 text-sm lg:flex">
+            <span className="text-muted-foreground">{crumb.space}</span>
+            {crumb.page ? (
+              <>
+                <span aria-hidden className="text-muted-foreground">/</span>
+                <span className="truncate font-medium">{crumb.page}</span>
+              </>
+            ) : null}
+          </nav>
+        ) : null}
 
         {/* Search trigger — opens command palette. Mimics the Input primitive's
             visual rest state so the topbar reads as "ready to type". */}
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
-          className="group inline-flex h-9 flex-1 items-center gap-2 rounded-md border border-input bg-background px-3 text-sm text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 md:max-w-md"
+          className="group inline-flex h-9 flex-1 items-center gap-2 rounded-[10px] bg-muted px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:ml-auto md:max-w-xs"
           aria-label="Rechercher (⌘K)"
         >
-          <Search className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
-          <span className="flex-1 text-left">Rechercher…</span>
+          <MagnifyingGlassIcon size={18} weight="light" aria-hidden />
+          <span className="flex-1 text-left">Chercher</span>
           <kbd className="kbd hidden sm:inline-flex">
             <span aria-hidden>{isMac ? "⌘" : "Ctrl"}</span>
             <span>K</span>
           </kbd>
         </button>
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-1 md:ml-0">
           <Button variant="ghost" size="sm" className="hidden gap-2 sm:inline-flex" asChild>
             <Link href="/factures/nouvelle">
-              <Plus className="h-4 w-4" />
+              <PlusIcon size={18} weight="light" aria-hidden />
               <span className="hidden lg:inline">Nouvelle facture</span>
             </Link>
           </Button>
           <Button variant="ghost" size="icon" asChild aria-label="Alertes">
             <Link href="/alertes">
-              <Bell className="h-4 w-4" />
+              <BellIcon size={20} weight="light" aria-hidden />
             </Link>
           </Button>
-          <ThemeToggle />
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -113,7 +142,7 @@ export function Topbar({ companyName, ownerName }: TopbarProps) {
                   <div className="text-xs font-medium">{companyName}</div>
                   <div className="text-meta text-muted-foreground">{ownerName}</div>
                 </div>
-                <ChevronDown className="h-3 w-3 text-muted-foreground" aria-hidden />
+                <CaretDownIcon size={14} weight="light" className="text-muted-foreground" aria-hidden />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
@@ -121,20 +150,20 @@ export function Topbar({ companyName, ownerName }: TopbarProps) {
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link href="/parametres">
-                  <Settings className="h-3.5 w-3.5" />
-                  Paramètres
+                  <GearSixIcon size={16} weight="light" aria-hidden />
+                  Réglages
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/aide">
-                  <HelpCircle className="h-3.5 w-3.5" />
+                  <QuestionIcon size={16} weight="light" aria-hidden />
                   Aide & raccourcis
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link href="/login">
-                  <LogOut className="h-3.5 w-3.5" />
+                  <SignOutIcon size={16} weight="light" aria-hidden />
                   Se déconnecter
                 </Link>
               </DropdownMenuItem>

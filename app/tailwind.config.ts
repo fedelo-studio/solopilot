@@ -13,6 +13,14 @@ const config: Config = {
     },
     extend: {
       colors: {
+        canvas: "hsl(var(--canvas))",
+        "ink-2": "hsl(var(--ink-2))",
+        rail: {
+          DEFAULT: "hsl(var(--rail))",
+          ink: "hsl(var(--rail-ink))",
+          "ink-2": "hsl(var(--rail-ink-2))",
+          active: "hsl(var(--rail-active))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -81,23 +89,29 @@ const config: Config = {
           DEFAULT: "hsl(var(--hot))",
           foreground: "hsl(var(--hot-foreground))",
           soft: "hsl(var(--hot-soft))",
+          ink: "hsl(var(--hot-ink))",
         },
       },
       borderRadius: {
+        // Fedelo Outils : xs 6, sm 10, md 14, lg 20 (carte), xl 24 (panneau), 2xl 28 (rail)
         lg: "var(--radius)",
         md: "calc(var(--radius) - 4px)",
-        sm: "calc(var(--radius) - 6px)",
+        sm: "calc(var(--radius) - 8px)",
+        card: "20px",
+        panel: "24px",
+        shell: "28px",
       },
       fontFamily: {
-        // Strawford is the display face; JetBrains Mono powers eyebrows + numerals
+        // Strawford seule ; `mono` pointe aussi sur Strawford (chiffres en tabular-nums)
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        mono: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       fontSize: {
         // Editorial micro-type scale — one source of truth, no more text-[10px] / text-[11px].
         // `meta` is the smallest tier (kbd, captions); `eyebrow` is the section-label tier.
-        meta: ["0.625rem", { lineHeight: "1.2", letterSpacing: "0.04em" }],
-        eyebrow: ["0.6875rem", { lineHeight: "1", letterSpacing: "0.08em" }],
+        // Fedelo Outils : meta 13 / 18, eyebrow 12 / 16 +8 %. Rien de courant sous 12 px.
+        meta: ["0.75rem", { lineHeight: "1.33" }],
+        eyebrow: ["0.75rem", { lineHeight: "1.33", letterSpacing: "0.08em" }],
       },
       letterSpacing: {
         // Fedelo editorial tracking scale
@@ -109,10 +123,13 @@ const config: Config = {
       boxShadow: {
         // Calm Fedelo-style elevation. `card` is the canonical resting state for surfaces.
         sm: "0 1px 0 0 hsl(var(--foreground) / 0.06)",
-        card: "0 1px 2px 0 hsl(var(--foreground) / 0.04)",
+        card: "var(--shadow-card)",
         md: "0 8px 24px -12px hsl(var(--foreground) / 0.18)",
         lg: "0 1px 0 0 hsl(var(--foreground) / 0.06), 0 30px 80px -40px hsl(var(--foreground) / 0.20)",
-        hot: "0 0 0 1px hsl(var(--hot) / 0.22), 0 12px 32px -10px hsl(var(--hot) / 0.45)",
+        // Plus de halo orange (interdit du studio) : ombre de carte neutre.
+        hot: "var(--shadow-card)",
+        panel: "var(--shadow-panel)",
+        pop: "var(--shadow-pop)",
         // Focus ring helper for non-button interactive surfaces (cards, list rows)
         focus: "0 0 0 2px hsl(var(--ring) / 0.5)",
       },
