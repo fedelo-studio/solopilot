@@ -1,3 +1,4 @@
+import { studioExpenses } from "@/lib/finance/expense-usage";
 import Link from "next/link";
 import { Plus, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,11 +36,12 @@ const INDICATOR_TONE: Record<
 };
 
 export default async function BudgetsPage() {
-  const [budgets, categories, expenses] = await Promise.all([
+  const [budgets, categories, allExpenses] = await Promise.all([
     getBudgets(),
     getExpenseCategories(),
     getExpenses(),
   ]);
+  const expenses = studioExpenses(allExpenses);
   const categoryById = new Map(categories.map((c) => [c.id, c]));
 
   return (

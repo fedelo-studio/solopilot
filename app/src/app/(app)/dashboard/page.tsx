@@ -1,3 +1,4 @@
+import { studioExpenses } from "@/lib/finance/expense-usage";
 import { startOfMonth, isSameMonth, parseISO } from "date-fns";
 import {
   Wallet,
@@ -45,7 +46,7 @@ export default async function DashboardPage() {
   }
 
   const today = new Date();
-  const [accounts, alerts, clients, deals, expenses, invoices] = await Promise.all([
+  const [accounts, alerts, clients, deals, allExpenses, invoices] = await Promise.all([
     getAccounts(),
     getAlerts(),
     getClients(),
@@ -53,6 +54,7 @@ export default async function DashboardPage() {
     getExpenses(),
     getInvoices(),
   ]);
+  const expenses = studioExpenses(allExpenses);
 
   const cash = currentCash(accounts);
   const openInvoiceTotal = totalOwed(invoices);

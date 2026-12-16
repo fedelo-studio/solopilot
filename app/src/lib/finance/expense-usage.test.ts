@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Expense } from "@/types/domain";
-import { isExpenseUsage, recurringTotal, summarizeUsage } from "./expense-usage";
+import { isExpenseUsage, recurringTotal, studioExpenses, summarizeUsage } from "./expense-usage";
 
 function expense(overrides: Partial<Expense> = {}): Expense {
   return {
@@ -59,5 +59,16 @@ describe("recurringTotal", () => {
       expense({ amount: 30, recurring: true, date: "2026-04-01" }),
     ];
     expect(recurringTotal(list, "2026-03")).toBe(9.08);
+  });
+});
+
+describe("studioExpenses", () => {
+  it("drops personal expenses and keeps studio and unsorted ones", () => {
+    const list = [
+      expense({ id: "a", usage: "studio" }),
+      expense({ id: "b", usage: "perso" }),
+      expense({ id: "c", usage: "a_verifier" }),
+    ];
+    expect(studioExpenses(list).map((e) => e.id)).toEqual(["a", "c"]);
   });
 });
