@@ -351,6 +351,10 @@ export type ExpenseLink =
   | { type: "project"; id: ID }
   | { type: "none" };
 
+/** Whose expense it is: the studio's, personal, or not decided yet. */
+export const EXPENSE_USAGES = ["studio", "perso", "a_verifier"] as const;
+export type ExpenseUsage = (typeof EXPENSE_USAGES)[number];
+
 export interface ExpenseCategory {
   id: ID;
   userId: ID;
@@ -370,6 +374,9 @@ export interface Expense {
   categoryId?: ID;
   link: ExpenseLink;
   billable: boolean;
+  usage: ExpenseUsage;
+  /** A subscription or another charge that comes back every period. */
+  recurring: boolean;
   receiptUrl?: string;
   createdAt: string;
 }

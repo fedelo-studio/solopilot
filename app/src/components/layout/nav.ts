@@ -2,6 +2,7 @@ import type { Icon } from "@phosphor-icons/react";
 import {
   SunHorizonIcon,
   FoldersIcon,
+  ListChecksIcon,
   BellIcon,
   ClockIcon,
   KanbanIcon,
@@ -45,6 +46,7 @@ export const NAV_SPACES: NavSpace[] = [
     items: [
       { label: "Aujourd’hui", href: "/aujourdhui", icon: SunHorizonIcon, shortcut: "a" },
       { label: "Projets du studio", href: "/studio", icon: FoldersIcon, shortcut: "o" },
+      { label: "Rigueur", href: "/rigueur", icon: ListChecksIcon, shortcut: "u" },
       { label: "Alertes", href: "/alertes", icon: BellIcon, shortcut: "l" },
       { label: "Temps", href: "/temps", icon: ClockIcon, shortcut: "t" },
     ],

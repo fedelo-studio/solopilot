@@ -15,7 +15,9 @@ export const mockExpenseCategoriesStore = makeMockStore<ExpenseCategory>(categor
 registerMockStore("expense_categories", mockExpenseCategoriesStore);
 export const mockExpenseCategories = mockExpenseCategoriesStore.items;
 
-const expensesSeed: Expense[] = [
+type ExpenseSeed = Omit<Expense, "usage" | "recurring"> & Partial<Pick<Expense, "usage" | "recurring">>;
+
+const expensesSeedRaw: ExpenseSeed[] = [
   {
     id: "e-001",
     userId: MOCK_USER_ID,
@@ -339,6 +341,14 @@ const expensesSeed: Expense[] = [
     createdAt: tsOffset(-1),
   },
 ];
+
+/** Seeds default to a studio expense; the first two stay "à vérifier" so the
+ *  classification queue has something to show in mock mode. */
+const expensesSeed: Expense[] = expensesSeedRaw.map((e, i) => ({
+  usage: i < 2 ? "a_verifier" : "studio",
+  recurring: /abonnement/i.test(e.description ?? ""),
+  ...e,
+}));
 
 export const mockExpensesStore = makeMockStore<Expense>(expensesSeed);
 registerMockStore("expenses", mockExpensesStore);

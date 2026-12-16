@@ -366,11 +366,14 @@ export type Database = {
           currency: string
           date: string
           description: string | null
+          external_id: string | null
           id: string
           link_id: string | null
           link_type: Database["public"]["Enums"]["expense_link_type"]
           receipt_url: string | null
+          recurring: boolean
           updated_at: string
+          usage: string
           user_id: string
           vendor: string
         }
@@ -382,11 +385,14 @@ export type Database = {
           currency?: string
           date?: string
           description?: string | null
+          external_id?: string | null
           id?: string
           link_id?: string | null
           link_type?: Database["public"]["Enums"]["expense_link_type"]
           receipt_url?: string | null
+          recurring?: boolean
           updated_at?: string
+          usage?: string
           user_id: string
           vendor: string
         }
@@ -398,11 +404,14 @@ export type Database = {
           currency?: string
           date?: string
           description?: string | null
+          external_id?: string | null
           id?: string
           link_id?: string | null
           link_type?: Database["public"]["Enums"]["expense_link_type"]
           receipt_url?: string | null
+          recurring?: boolean
           updated_at?: string
+          usage?: string
           user_id?: string
           vendor?: string
         }

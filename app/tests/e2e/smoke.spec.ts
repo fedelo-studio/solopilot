@@ -9,6 +9,7 @@ const PAGES: Array<{ path: string; heading: RegExp; allowLogin?: boolean }> = [
   { path: "/aujourdhui", heading: /Aujourd/i, allowLogin: true },
   { path: "/studio", heading: /Projets/i, allowLogin: true },
   { path: "/studio/inthezone", heading: /InTheZone/, allowLogin: true },
+  { path: "/rigueur", heading: /Rigueur/, allowLogin: true },
   { path: "/dashboard", heading: /Bonjour/i, allowLogin: true },
   { path: "/pipeline", heading: /Pipeline/i, allowLogin: true },
   { path: "/clients", heading: /Clients/i, allowLogin: true },

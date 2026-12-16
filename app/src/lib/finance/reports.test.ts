@@ -91,6 +91,8 @@ function expense(overrides: Partial<Expense> = {}): Expense {
     currency: "CHF",
     link: { type: "none" },
     billable: false,
+    usage: "studio",
+    recurring: false,
     createdAt: now,
     ...overrides,
   };

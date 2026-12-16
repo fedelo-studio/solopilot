@@ -133,6 +133,8 @@ describe("projectCashflow", () => {
         currency: "CHF",
         link: { type: "none" },
         billable: false,
+        usage: "studio",
+        recurring: false,
         createdAt: new Date().toISOString(),
       },
     ];
@@ -152,6 +154,8 @@ describe("projectCashflow", () => {
         currency: "CHF",
         link: { type: "none" },
         billable: false,
+        usage: "studio",
+        recurring: false,
         createdAt: new Date().toISOString(),
       },
     ];

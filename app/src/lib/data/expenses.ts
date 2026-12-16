@@ -2,7 +2,8 @@ import "server-only";
 import { isLive } from "./_mode";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { mockExpenseCategories, mockExpenses } from "@/lib/mock";
-import type { Currency, Expense, ExpenseCategory, ExpenseLink } from "@/types/domain";
+import { EXPENSE_USAGES } from "@/types/domain";
+import type { Currency, Expense, ExpenseCategory, ExpenseLink, ExpenseUsage } from "@/types/domain";
 
 function rowToCategory(row: Record<string, unknown>): ExpenseCategory {
   return {
@@ -30,6 +31,8 @@ function rowToExpense(row: Record<string, unknown>): Expense {
     categoryId: (row.category_id as string) ?? undefined,
     link,
     billable: Boolean(row.billable),
+    usage: EXPENSE_USAGES.includes(row.usage as ExpenseUsage) ? (row.usage as ExpenseUsage) : "studio",
+    recurring: Boolean(row.recurring),
     receiptUrl: (row.receipt_url as string) ?? undefined,
     createdAt: row.created_at as string,
   };
