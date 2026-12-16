@@ -114,7 +114,7 @@ export function NewClientDialog() {
             <Input id="address" name="address" placeholder="Rue du Rhône 12, 1204 Genève" />
           </FormField>
 
-          <FormField label="N° TVA" htmlFor="vatNumber" hint="Optionnel — utilisé sur les factures.">
+          <FormField label="N° TVA" htmlFor="vatNumber" hint="Optionnel, utilisé sur les factures.">
             <Input id="vatNumber" name="vatNumber" placeholder="CHE-123.456.789 TVA" />
           </FormField>
 

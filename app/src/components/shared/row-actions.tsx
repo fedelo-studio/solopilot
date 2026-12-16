@@ -34,9 +34,9 @@ interface RowActionsProps {
   viewHref?: string;
   /** Where the "Edit" item navigates (if provided). */
   editHref?: string;
-  /** Async delete handler — wrapped in a confirm dialog. */
+  /** Async delete handler, wrapped in a confirm dialog. */
   onDelete?: () => Promise<{ ok: boolean; error?: string }>;
-  /** Human label used in the confirm prompt — "Supprimer ce client ?" */
+  /** Human label used in the confirm prompt, "Supprimer ce client ?" */
   deleteLabel?: string;
   /** Extra actions inserted between "Edit" and "Delete". */
   extraItems?: RowActionItem[];

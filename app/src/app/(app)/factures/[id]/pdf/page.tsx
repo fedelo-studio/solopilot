@@ -87,7 +87,7 @@ export default async function InvoicePdfPage({ params }: { params: Promise<{ id:
             <div className="meta muted" style={{ textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
               Facturé à
             </div>
-            <div style={{ fontWeight: 500 }}>{client?.name ?? "—"}</div>
+            <div style={{ fontWeight: 500 }}>{client?.name ?? "–"}</div>
             {client?.address ? <div className="meta muted">{client.address}</div> : null}
             {client?.email ? <div className="meta muted">{client.email}</div> : null}
             {client?.vatNumber ? <div className="meta muted">{client.vatNumber}</div> : null}

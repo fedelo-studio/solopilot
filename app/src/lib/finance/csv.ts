@@ -1,4 +1,4 @@
-/** Tiny CSV parser — handles quoted fields, escaped quotes, and \r\n / \n line endings.
+/** Tiny CSV parser, handles quoted fields, escaped quotes, and \r\n / \n line endings.
  *  Returns rows as `Record<string, string>` keyed by the (lowercased, trimmed) header. */
 export function parseCsv(text: string): Record<string, string>[] {
   const rows = tokenize(text.replace(/﻿/, "")); // strip BOM
@@ -39,7 +39,7 @@ function tokenize(text: string): string[][] {
         row = [];
         field = "";
       } else if (ch === "\r") {
-        // ignore — handled by \n
+        // ignore, handled by \n
       } else {
         field += ch;
       }

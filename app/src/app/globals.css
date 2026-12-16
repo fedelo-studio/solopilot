@@ -8,7 +8,7 @@
    (repo fedelo.studio.designsystem, dossier outils/). Les valeurs
    ci-dessous recopient outils/css/outils-tokens.css en HSL pour les
    composants shadcn ; la collection de variables Figma « Outils »
-   (fichier fedelo.studio — DS) porte les mêmes valeurs.
+   (fichier fedelo.studio, DS) porte les mêmes valeurs.
 
    - Strawford seule : Light pour lire, Regular pour opérer, Medium
      au maximum. Pas de chasse fixe : chiffres en tabular-nums.
@@ -187,7 +187,7 @@
 
   body {
     font-family: var(--font-sans);
-    /* Fedelo body defaults — calm tracking, generous line height */
+    /* Fedelo body defaults, calm tracking, generous line height */
     font-size: 16px;
     line-height: 1.5;
     letter-spacing: -0.01em;
@@ -198,7 +198,7 @@
     color: hsl(var(--hot-foreground));   /* encre noire sur l'orange */
   }
 
-  /* ─── Display & headings — Fedelo type system ─── */
+  /* ─── Display & headings, Fedelo type system ─── */
   .t-display {
     font-family: var(--font-sans);
     font-weight: 300;
@@ -272,7 +272,7 @@
     line-height: 1.2;
     color: hsl(var(--muted-foreground));
   }
-  /* Tiny meta tier — for kbd, row hints, micro-annotations.
+  /* Tiny meta tier, for kbd, row hints, micro-annotations.
    * Replaces ad-hoc `text-[10px]` / `text-[11px]` usage. */
   .t-meta {
     font-size: 0.8125rem;        /* 13px : rien de courant plus petit */
@@ -286,7 +286,7 @@
     font-variant-numeric: tabular-nums;
     color: hsl(var(--muted-foreground));
   }
-  /* Keyboard hint — used in command palette, shortcuts, search trigger. */
+  /* Keyboard hint, used in command palette, shortcuts, search trigger. */
   .kbd {
     display: inline-flex;
     align-items: center;
@@ -373,7 +373,7 @@
    * Anywhere a "Fedelo pill" is needed, use <Button variant="default" /> or
    * <Button variant="outline" />. Single source of truth, single set of states. */
 
-  /* ─── Brand wordmark loader — preserved from before ─── */
+  /* ─── Brand wordmark loader, preserved from before ─── */
   .brand-logo-loader .brand-logo-base {
     opacity: 0.16;
   }

@@ -24,7 +24,7 @@ const FAQ = [
   },
   {
     q: "Comment SoloPilot gère la TVA ?",
-    a: "La TVA est saisie par ligne de facture, avec un taux par défaut configurable dans les paramètres. SoloPilot ne fait aucune déclaration ni vérification fiscale — à valider avec ton comptable selon ton régime.",
+    a: "La TVA est saisie par ligne de facture, avec un taux par défaut configurable dans les paramètres. SoloPilot ne fait aucune déclaration ni vérification fiscale, à valider avec ton comptable selon ton régime.",
   },
   {
     q: "Quelle différence entre 'confirmé', 'probable' et 'hypothétique' ?",
@@ -44,11 +44,11 @@ const FAQ = [
   },
   {
     q: "L'app fonctionne sans Supabase ?",
-    a: "Oui — en mode démo (NEXT_PUBLIC_DATA_MODE=mock), tu vois des données fictives. Aucune écriture n'est persistée mais tous les écrans fonctionnent.",
+    a: "Oui, en mode démo (NEXT_PUBLIC_DATA_MODE=mock), tu vois des données fictives. Aucune écriture n'est persistée mais tous les écrans fonctionnent.",
   },
   {
     q: "Comment activer les relances automatiques par email ?",
-    a: "L'edge function invoice-reminders existe et a juste besoin d'être déployée (supabase functions deploy invoice-reminders) puis planifiée via pg_cron — voir le README dans supabase/functions/invoice-reminders/.",
+    a: "L'edge function invoice-reminders existe et a juste besoin d'être déployée (supabase functions deploy invoice-reminders) puis planifiée via pg_cron, voir le README dans supabase/functions/invoice-reminders/.",
   },
 ];
 
@@ -118,7 +118,7 @@ export default function AidePage() {
             <Link href="/parametres" className="underline underline-offset-2">
               Paramètres entreprise
             </Link>{" "}
-            — TVA par défaut, réserve, IBAN, footer de facture.
+           , TVA par défaut, réserve, IBAN, footer de facture.
           </p>
           <p className="text-muted-foreground">
             Pour des questions fiscales (TVA, AVS, impôts), SoloPilot ne remplace pas un comptable.

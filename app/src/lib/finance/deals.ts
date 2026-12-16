@@ -26,7 +26,7 @@ export function groupByStage(deals: Deal[]): Record<DealStage, Deal[]> {
   return initial;
 }
 
-/** Deals that count as "open" for the pipeline — excludes won and lost. */
+/** Deals that count as "open" for the pipeline, excludes won and lost. */
 export function isOpen(deal: Deal): boolean {
   return deal.stage !== "won" && deal.stage !== "lost";
 }

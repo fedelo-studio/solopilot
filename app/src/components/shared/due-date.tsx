@@ -12,7 +12,7 @@ import { formatDate, daysUntil } from "@/lib/finance/format";
  */
 interface DueDateProps {
   date: string;
-  /** When true the annotation is suppressed (terminal state — paid, accepted, cancelled). */
+  /** When true the annotation is suppressed (terminal state, paid, accepted, cancelled). */
   resolved?: boolean;
   /** When `overdue` should appear as warning rather than danger (e.g. expired quote). */
   severity?: "danger" | "warning";
@@ -49,7 +49,7 @@ export function DueDate({ date, resolved = false, severity = "danger", className
   );
 }
 
-/* For quotes — same shape, French wording around validity rather than payment.
+/* For quotes, same shape, French wording around validity rather than payment.
  * Inline so callers don't have to think about which variant to use. */
 interface ValidityDateProps {
   date: string;

@@ -85,7 +85,7 @@ export function NewProjectForm({
         </CardHeader>
         <CardContent className="space-y-4">
           <FormField label="Nom du projet" required>
-            <Input name="name" placeholder="Refonte branding — Studio Lumen" required autoFocus />
+            <Input name="name" placeholder="Refonte branding, Studio Lumen" required autoFocus />
           </FormField>
           <FormField label="Description" hint="Optionnel">
             <Textarea name="description" rows={2} placeholder="Périmètre en une ou deux phrases…" />
@@ -105,7 +105,7 @@ export function NewProjectForm({
                 </SelectContent>
               </Select>
             </FormField>
-            <FormField label="Deal d'origine" hint="Optionnel — pour traçabilité.">
+            <FormField label="Deal d'origine" hint="Optionnel, pour traçabilité.">
               <Select value={dealId || "none"} onValueChange={(v) => setDealId(v === "none" ? "" : v)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Aucun" />
@@ -166,7 +166,7 @@ export function NewProjectForm({
                 </SelectContent>
               </Select>
             </FormField>
-            <FormField label="Tarif horaire (CHF/h)" hint="Optionnel — prime sur le tarif de chaque personne.">
+            <FormField label="Tarif horaire (CHF/h)" hint="Optionnel, prime sur le tarif de chaque personne.">
               <Input name="hourlyRate" type="number" min={0} step={5} />
             </FormField>
             <FormField label="Budget d'heures" hint="Optionnel.">

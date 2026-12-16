@@ -14,7 +14,7 @@ import {
 } from "./_helpers";
 import { mockExpensesStore } from "@/lib/mock/expenses";
 import { mockId, nowIso } from "@/lib/mock/_store";
-import type { ExpenseLink } from "@/types/domain";
+import { EXPENSE_USAGES, type ExpenseLink } from "@/types/domain";
 
 function buildLink(linkType: "deal" | "client" | "project" | "none", linkId?: string): ExpenseLink {
   if (linkType === "none" || !linkId) return { type: "none" };
@@ -55,6 +55,8 @@ export async function createExpense(formData: FormData): Promise<ActionResult<{ 
       categoryId: parsed.data.categoryId || undefined,
       link: buildLink(parsed.data.linkType, parsed.data.linkId),
       billable: parsed.data.billable,
+      usage: "studio",
+      recurring: false,
       createdAt: nowIso(),
     });
     revalidateMany(["/depenses", "/dashboard", "/budgets", "/projets"]);
@@ -145,6 +147,45 @@ export async function updateExpense(
     .eq("user_id", userId);
 
   if (error) return fail(error.message);
+  revalidateMany(paths);
+  return ok(null);
+}
+
+const ExpenseUsageSchema = z.object({
+  id: z.string().min(1).max(64),
+  usage: z.enum(EXPENSE_USAGES),
+});
+
+/** Classify one expense (studio, personal, to check). The row is matched on
+ *  both its id and the signed-in user, on top of RLS. */
+export async function setExpenseUsage(
+  input: z.input<typeof ExpenseUsageSchema>,
+): Promise<ActionResult> {
+  const parsed = parseInput(ExpenseUsageSchema, input);
+  if (!parsed.success) return fail(firstError(parsed), parsed.fields);
+
+  const session = await getAuthedSession();
+  if (!session.ok) return fail(session.error);
+
+  const paths = ["/depenses", `/depenses/${parsed.data.id}`, "/rigueur"];
+
+  if (session.session.mode === "mock") {
+    if (!mockExpensesStore.get(parsed.data.id)) return fail("Dépense introuvable");
+    mockExpensesStore.update(parsed.data.id, { usage: parsed.data.usage });
+    revalidateMany(paths);
+    return ok(null);
+  }
+
+  const { userId, supabase } = session.session;
+  const { data, error } = await supabase
+    .from("expenses")
+    .update({ usage: parsed.data.usage, updated_at: new Date().toISOString() })
+    .eq("id", parsed.data.id)
+    .eq("user_id", userId)
+    .select("id");
+
+  if (error) return fail(error.message);
+  if (!data || data.length === 0) return fail("Dépense introuvable");
   revalidateMany(paths);
   return ok(null);
 }

@@ -5,7 +5,7 @@ export interface BudgetUsage {
   planned: number;
   spent: number;
   remaining: number;
-  /** 0–100 — clamped at 100 even if overspent (use `overBy` to know). */
+  /** 0–100, clamped at 100 even if overspent (use `overBy` to know). */
   usagePercent: number;
   /** Positive if over budget, 0 otherwise. */
   overBy: number;

@@ -104,7 +104,7 @@ export default async function DevisPage() {
                           {q.number}
                         </Link>
                       </TableCell>
-                      <TableCell>{client?.name ?? "—"}</TableCell>
+                      <TableCell>{client?.name ?? "–"}</TableCell>
                       <TableCell>
                         <QuoteStatusBadge status={status} />
                       </TableCell>
@@ -113,7 +113,7 @@ export default async function DevisPage() {
                         {q.validUntil ? (
                           <ValidityDate date={q.validUntil} resolved={resolved} />
                         ) : (
-                          <span className="text-muted-foreground">—</span>
+                          <span className="text-muted-foreground">–</span>
                         )}
                       </TableCell>
                       <TableCell className="text-right">

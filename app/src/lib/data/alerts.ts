@@ -21,7 +21,7 @@ function rowToAlert(row: Record<string, unknown>): Alert {
 
 export async function getAlerts(): Promise<Alert[]> {
   if (!isLive) {
-    // Mirror the live behavior — only unresolved alerts, newest first.
+    // Mirror the live behavior, only unresolved alerts, newest first.
     return mockAlerts
       .filter((a) => !a.resolvedAt)
       .slice()

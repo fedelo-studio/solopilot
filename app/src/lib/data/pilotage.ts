@@ -123,3 +123,25 @@ export async function getRecentJournal(limit = 6): Promise<JournalEntry[]> {
   if (error) throw error;
   return (data ?? []).map(rowToJournal);
 }
+
+/** Date of the latest journal line per project slug. */
+export async function getLastJournalDates(): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  const keep = (slug: string, date: string) => {
+    if (!out[slug] || date > out[slug]) out[slug] = date;
+  };
+  if (!isLive) {
+    for (const e of mockJournal) keep(e.projectId, e.date);
+    return out;
+  }
+  const supabase = await createServerSupabase();
+  if (!supabase) return out;
+  const { data, error } = await supabase
+    .from("studio_journal")
+    .select("project_slug, entry_date")
+    .order("entry_date", { ascending: false })
+    .limit(5000);
+  if (error) throw error;
+  for (const row of data ?? []) keep(row.project_slug as string, row.entry_date as string);
+  return out;
+}

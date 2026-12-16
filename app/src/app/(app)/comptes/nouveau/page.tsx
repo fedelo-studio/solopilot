@@ -7,7 +7,7 @@ export default function NewAccountPage() {
       <PageHeader
         eyebrow="Finances · Nouveau compte"
         title="Ajouter un compte"
-        description="Compte bancaire, espèces ou épargne — pour suivre ton cash réel."
+        description="Compte bancaire, espèces ou épargne, pour suivre ton cash réel."
       />
       <AccountForm />
     </div>

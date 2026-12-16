@@ -3,7 +3,7 @@ import { AlertTriangle, Info, AlertOctagon } from "lucide-react";
 import type { Alert as DomainAlert } from "@/types/domain";
 import { formatRelativeDate } from "@/lib/finance/format";
 
-/* Editorial alert — Linear / Stripe inspired.
+/* Editorial alert, Linear / Stripe inspired.
  * Background stays card-white; severity is conveyed by a thin left rail,
  * a small color dot and the icon tint. No pastel washes. */
 const SEVERITY_STYLES = {

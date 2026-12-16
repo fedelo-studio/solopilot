@@ -35,7 +35,7 @@ export function DealCard({ deal, client, className }: DealCardProps) {
         {client?.name ?? <span>Prospect direct</span>}
       </p>
 
-      {/* Inline stage menu — one click to qualify / propose / negotiate / close. */}
+      {/* Inline stage menu, one click to qualify / propose / negotiate / close. */}
       <div className="mt-2 flex items-center gap-2">
         <DealStageMenu dealId={deal.id} stage={deal.stage} size="sm" />
         <span className="num text-meta font-medium uppercase tracking-wider text-muted-foreground">

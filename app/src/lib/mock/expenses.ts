@@ -15,7 +15,9 @@ export const mockExpenseCategoriesStore = makeMockStore<ExpenseCategory>(categor
 registerMockStore("expense_categories", mockExpenseCategoriesStore);
 export const mockExpenseCategories = mockExpenseCategoriesStore.items;
 
-const expensesSeed: Expense[] = [
+type ExpenseSeed = Omit<Expense, "usage" | "recurring"> & Partial<Pick<Expense, "usage" | "recurring">>;
+
+const expensesSeedRaw: ExpenseSeed[] = [
   {
     id: "e-001",
     userId: MOCK_USER_ID,
@@ -34,7 +36,7 @@ const expensesSeed: Expense[] = [
     userId: MOCK_USER_ID,
     date: dateOffset(-5),
     vendor: "Lina Pereira",
-    description: "Sous-traitance illustration — refonte branding",
+    description: "Sous-traitance illustration, refonte branding",
     amount: 2_400,
     currency: "CHF",
     categoryId: "cat-subcontractor",
@@ -85,7 +87,7 @@ const expensesSeed: Expense[] = [
     userId: MOCK_USER_ID,
     date: dateOffset(-12),
     vendor: "CFF",
-    description: "Trajet Genève — Lausanne (RDV Nordique)",
+    description: "Trajet Genève, Lausanne (RDV Nordique)",
     amount: 62,
     currency: "CHF",
     categoryId: "cat-travel",
@@ -110,7 +112,7 @@ const expensesSeed: Expense[] = [
     userId: MOCK_USER_ID,
     date: dateOffset(-16),
     vendor: "Marc Dupuis",
-    description: "Développement frontend — site Helvet",
+    description: "Développement frontend, site Helvet",
     amount: 3_800,
     currency: "CHF",
     categoryId: "cat-subcontractor",
@@ -174,7 +176,7 @@ const expensesSeed: Expense[] = [
     userId: MOCK_USER_ID,
     date: dateOffset(-26),
     vendor: "Sandra Hofer",
-    description: "Photographie — branding Lumen",
+    description: "Photographie, branding Lumen",
     amount: 1_500,
     currency: "CHF",
     categoryId: "cat-subcontractor",
@@ -278,7 +280,7 @@ const expensesSeed: Expense[] = [
     userId: MOCK_USER_ID,
     date: dateOffset(7),
     vendor: "Lina Pereira",
-    description: "Sous-traitance illustration — phase 2",
+    description: "Sous-traitance illustration, phase 2",
     amount: 1_800,
     currency: "CHF",
     categoryId: "cat-subcontractor",
@@ -291,7 +293,7 @@ const expensesSeed: Expense[] = [
     userId: MOCK_USER_ID,
     date: dateOffset(15),
     vendor: "Marc Dupuis",
-    description: "Sprint dev — Helvet",
+    description: "Sprint dev, Helvet",
     amount: 2_200,
     currency: "CHF",
     categoryId: "cat-subcontractor",
@@ -339,6 +341,14 @@ const expensesSeed: Expense[] = [
     createdAt: tsOffset(-1),
   },
 ];
+
+/** Seeds default to a studio expense; the first two stay "à vérifier" so the
+ *  classification queue has something to show in mock mode. */
+const expensesSeed: Expense[] = expensesSeedRaw.map((e, i) => ({
+  usage: i < 2 ? "a_verifier" : "studio",
+  recurring: /abonnement/i.test(e.description ?? ""),
+  ...e,
+}));
 
 export const mockExpensesStore = makeMockStore<Expense>(expensesSeed);
 registerMockStore("expenses", mockExpensesStore);

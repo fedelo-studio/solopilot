@@ -30,7 +30,7 @@ describe("balanceDue", () => {
   it("subtracts the amount paid", () => {
     expect(balanceDue(invoice({ total: 1_000, amountPaid: 300 }))).toBe(700);
   });
-  it("never goes negative — overpayments clamp to 0", () => {
+  it("never goes negative, overpayments clamp to 0", () => {
     expect(balanceDue(invoice({ total: 500, amountPaid: 600 }))).toBe(0);
   });
 });

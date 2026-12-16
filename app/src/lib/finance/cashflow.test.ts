@@ -133,6 +133,8 @@ describe("projectCashflow", () => {
         currency: "CHF",
         link: { type: "none" },
         billable: false,
+        usage: "studio",
+        recurring: false,
         createdAt: new Date().toISOString(),
       },
     ];
@@ -152,6 +154,8 @@ describe("projectCashflow", () => {
         currency: "CHF",
         link: { type: "none" },
         billable: false,
+        usage: "studio",
+        recurring: false,
         createdAt: new Date().toISOString(),
       },
     ];
@@ -231,8 +235,8 @@ describe("summarizeCashflow", () => {
 describe("applyScenario", () => {
   const entries = [
     { date: today(1), inflow: 1_000, outflow: 0, net: 1_000, confidence: "confirmed" as const, label: "Facture A", source: "invoice" as const },
-    { date: today(2), inflow: 300, outflow: 0, net: 300, confidence: "hypothetical" as const, label: "Deal — Bravo", source: "deal" as const },
-    { date: today(3), inflow: 500, outflow: 0, net: 500, confidence: "probable" as const, label: "Deal — Charlie", source: "deal" as const },
+    { date: today(2), inflow: 300, outflow: 0, net: 300, confidence: "hypothetical" as const, label: "Deal, Bravo", source: "deal" as const },
+    { date: today(3), inflow: 500, outflow: 0, net: 500, confidence: "probable" as const, label: "Deal, Charlie", source: "deal" as const },
   ];
   const deals: Deal[] = [
     { id: "b", userId: "u", title: "Bravo", stage: "qualified", estimatedAmount: 1_500, currency: "CHF", probability: 20, createdAt: "" },
@@ -251,8 +255,8 @@ describe("applyScenario", () => {
 
   it("optimistic inflates deals to full estimated amount", () => {
     const result = applyScenario(entries, "optimistic", deals);
-    const bravo = result.find((e) => e.label === "Deal — Bravo");
-    const charlie = result.find((e) => e.label === "Deal — Charlie");
+    const bravo = result.find((e) => e.label === "Deal, Bravo");
+    const charlie = result.find((e) => e.label === "Deal, Charlie");
     expect(bravo?.inflow).toBe(1_500);
     expect(charlie?.inflow).toBe(2_000);
     // Invoice entry untouched.

@@ -10,7 +10,7 @@ interface ProjectDetailTabsProps {
 
 /** Splits the project detail page into "Aperçu" (unchanged financial
  *  dashboard) and "Tâches" (new kanban + time tracking) without disrupting
- *  either — both are rendered server-side and passed through as children. */
+ *  either, both are rendered server-side and passed through as children. */
 export function ProjectDetailTabs({ overview, tasks }: ProjectDetailTabsProps) {
   return (
     <Tabs defaultValue="overview">

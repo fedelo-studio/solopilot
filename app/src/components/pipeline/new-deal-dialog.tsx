@@ -78,12 +78,12 @@ export function NewDealDialog({ clients }: NewDealDialogProps) {
         <DialogHeader>
           <DialogTitle>Nouveau deal</DialogTitle>
           <DialogDescription>
-            Un deal peut exister sans client — utile pour un prospect direct.
+            Un deal peut exister sans client, utile pour un prospect direct.
           </DialogDescription>
         </DialogHeader>
         <form action={handleSubmit} className="space-y-4">
           <FormField label="Titre" htmlFor="title" required error={errors.title}>
-            <Input id="title" name="title" placeholder="Refonte branding — Studio Lumen" required autoFocus />
+            <Input id="title" name="title" placeholder="Refonte branding, Studio Lumen" required autoFocus />
           </FormField>
 
           <div className="grid gap-4 md:grid-cols-2">

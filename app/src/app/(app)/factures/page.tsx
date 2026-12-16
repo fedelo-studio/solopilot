@@ -98,7 +98,7 @@ export default async function FacturesPage() {
                           #{inv.number}
                         </Link>
                       </TableCell>
-                      <TableCell>{client?.name ?? "—"}</TableCell>
+                      <TableCell>{client?.name ?? "–"}</TableCell>
                       <TableCell>
                         <InvoiceStatusBadge status={status} />
                       </TableCell>

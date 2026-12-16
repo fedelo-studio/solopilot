@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CreditCard, AlertCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,12 +11,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { FilterChip } from "@/components/shared/filter-chip";
 import { PageHeader } from "@/components/shared/page-header";
 import { Money } from "@/components/shared/money";
 import { MetricCard } from "@/components/shared/metric-card";
 import { EmptyState } from "@/components/shared/empty-state";
 import { NewExpenseDialog } from "@/components/expenses/new-expense-dialog";
 import { ExpenseRowActions } from "@/components/expenses/expense-row-actions";
+import { UsageSelect } from "@/components/expenses/usage-select";
 
 import {
   getClients,
@@ -25,9 +28,22 @@ import {
   getProjects,
 } from "@/lib/data";
 import { formatDate } from "@/lib/finance/format";
+import { USAGE_LABEL, isExpenseUsage, recurringTotal, summarizeUsage } from "@/lib/finance/expense-usage";
+import { todayInZurich } from "@/lib/pilotage/dates";
+import { EXPENSE_USAGES } from "@/types/domain";
+import { cn } from "@/lib/utils";
 import { startOfMonth, isSameMonth, parseISO } from "date-fns";
 
-export default async function DepensesPage() {
+export const dynamic = "force-dynamic";
+
+interface Props {
+  searchParams: Promise<{ usage?: string }>;
+}
+
+export default async function DepensesPage({ searchParams }: Props) {
+  const { usage } = await searchParams;
+  // Only a known usage filters; anything else shows everything.
+  const filter = isExpenseUsage(usage) ? usage : undefined;
   const [clients, deals, categories, expenses, projects] = await Promise.all([
     getClients(),
     getDeals(),
@@ -44,11 +60,13 @@ export default async function DepensesPage() {
   const today = new Date();
   const thisMonth = expenses.filter((e) => isSameMonth(parseISO(e.date), startOfMonth(today)));
   const monthlyTotal = thisMonth.reduce((acc, e) => acc + e.amount, 0);
-  const uncategorized = expenses.filter((e) => !e.categoryId);
-  const billable = expenses.filter((e) => e.billable);
-  const billableTotal = billable.reduce((acc, e) => acc + e.amount, 0);
+  const todayIso = todayInZurich();
+  const year = todayIso.slice(0, 4);
+  const byUsage = summarizeUsage(expenses);
+  const yearByUsage = summarizeUsage(expenses, year);
+  const subscriptions = recurringTotal(expenses, todayIso.slice(0, 7));
 
-  const sorted = [...expenses].sort(
+  const sorted = [...(filter ? expenses.filter((e) => e.usage === filter) : expenses)].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
 
@@ -57,7 +75,7 @@ export default async function DepensesPage() {
       <PageHeader
         eyebrow="Finances"
         title="Dépenses"
-        description="Tu peux lier une dépense à un projet, un client, ou même à un prospect avant signature — la marge se mettra à jour automatiquement."
+        description="Classe chaque dépense : studio, perso ou à vérifier. Une dépense liée à un projet met sa marge à jour."
         actions={
           <NewExpenseDialog
             categories={categories}
@@ -69,29 +87,42 @@ export default async function DepensesPage() {
       />
 
       <div className="mb-6 grid gap-4 md:grid-cols-3">
-        <MetricCard label="Ce mois-ci" value={monthlyTotal} tone="neutral" hint={`${thisMonth.length} mouvements`} />
+        <MetricCard label="Ce mois-ci" value={monthlyTotal} tone="neutral" hint={`${thisMonth.length} mouvements, dont ${Math.round(subscriptions)} CHF d’abonnements`} />
         <MetricCard
-          label="Refacturables"
-          value={billableTotal}
-          tone="probable"
-          hint={`${billable.length} dépenses à refacturer`}
+          label={`Studio en ${year}`}
+          value={yearByUsage.studio.total}
+          tone="neutral"
+          hint={`${yearByUsage.studio.count} dépenses`}
         />
         <MetricCard
-          label="Non catégorisées"
-          value={uncategorized.reduce((acc, e) => acc + e.amount, 0)}
-          tone={uncategorized.length > 0 ? "warning" : "neutral"}
-          hint={`${uncategorized.length} à classer`}
+          label="À vérifier"
+          value={byUsage.a_verifier.total}
+          tone={byUsage.a_verifier.count > 0 ? "warning" : "neutral"}
+          hint={`${byUsage.a_verifier.count} à classer`}
           icon={AlertCircle}
         />
       </div>
+
+      <nav aria-label="Filtrer par usage" className="mb-4 flex flex-wrap gap-2">
+        <FilterChip href="/depenses" active={!filter} label="Toutes" count={expenses.length} />
+        {EXPENSE_USAGES.map((u) => (
+          <FilterChip
+            key={u}
+            href={`/depenses?usage=${u}`}
+            active={filter === u}
+            label={USAGE_LABEL[u]}
+            count={byUsage[u].count}
+          />
+        ))}
+      </nav>
 
       <Card>
         <CardContent className="p-0">
           {sorted.length === 0 ? (
             <EmptyState
               icon={CreditCard}
-              title="Aucune dépense enregistrée"
-              description="Ajoute tes premières dépenses pour suivre tes coûts par projet."
+              title={filter ? "Rien dans ce filtre" : "Aucune dépense enregistrée"}
+              description={filter ? "Aucune dépense n’a cet usage pour l’instant." : "Ajoute tes premières dépenses pour suivre tes coûts par projet."}
             />
           ) : (
             <Table>
@@ -100,8 +131,8 @@ export default async function DepensesPage() {
                   <TableHead>Date</TableHead>
                   <TableHead>Fournisseur</TableHead>
                   <TableHead>Catégorie</TableHead>
+                  <TableHead>Usage</TableHead>
                   <TableHead>Lié à</TableHead>
-                  <TableHead>Refacturable</TableHead>
                   <TableHead className="text-right">Montant</TableHead>
                   <TableHead className="w-12" />
                 </TableRow>
@@ -110,14 +141,14 @@ export default async function DepensesPage() {
                 {sorted.map((e) => {
                   const category = e.categoryId ? categoryById.get(e.categoryId) : null;
                   const linkLabel = (() => {
-                    if (e.link.type === "none") return "—";
+                    if (e.link.type === "none") return "";
                     if (e.link.type === "client") return clientById.get(e.link.id)?.name ?? "Client";
                     if (e.link.type === "project") return projectById.get(e.link.id)?.name ?? "Projet";
                     if (e.link.type === "deal") {
                       const d = dealById.get(e.link.id);
                       return d ? `Deal · ${d.title}` : "Deal";
                     }
-                    return "—";
+                    return "";
                   })();
                   return (
                     <TableRow key={e.id}>
@@ -125,29 +156,29 @@ export default async function DepensesPage() {
                       <TableCell>
                         <div className="font-medium">{e.vendor}</div>
                         {e.description ? (
-                          <div className="text-xs text-muted-foreground">{e.description}</div>
+                          <div className="max-w-md text-xs text-muted-foreground">{e.description}</div>
                         ) : null}
+                        {e.recurring ? <div className="text-xs text-ink-2">Abonnement</div> : null}
                       </TableCell>
                       <TableCell>
                         {category ? (
-                          <span className="inline-flex items-center gap-1.5 text-sm">
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm">
                             <span
-                              className="h-2 w-2 rounded-full"
+                              className="h-2 w-2 shrink-0 rounded-full"
                               style={{ backgroundColor: category.color }}
                             />
                             {category.name}
                           </span>
                         ) : (
-                          <Badge variant="warning">À catégoriser</Badge>
+                          <Badge>À catégoriser</Badge>
                         )}
                       </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">{linkLabel}</TableCell>
                       <TableCell>
-                        {e.billable ? (
-                          <Badge variant="probable">Refacturable</Badge>
-                        ) : (
-                          <span className="text-xs text-muted-foreground">Non</span>
-                        )}
+                        <UsageSelect expenseId={e.id} vendor={e.vendor} usage={e.usage} />
+                      </TableCell>
+                      <TableCell className="text-sm text-muted-foreground">
+                        {linkLabel}
+                        {e.billable ? <Badge variant="probable" className={linkLabel ? "ml-2" : undefined}>Refacturable</Badge> : null}
                       </TableCell>
                       <TableCell className="text-right">
                         <Money amount={e.amount} />
@@ -166,3 +197,4 @@ export default async function DepensesPage() {
     </div>
   );
 }
+

@@ -122,7 +122,7 @@ export async function updateTimeEntry(
   }
 
   const { userId, supabase } = session.session;
-  // `.is("invoice_id", null)` guards against editing an already-billed entry —
+  // `.is("invoice_id", null)` guards against editing an already-billed entry –
   // matches nothing (no error, no-op) rather than corrupting a billed line.
   const { error } = await supabase
     .from("time_entries")
@@ -157,7 +157,7 @@ export async function deleteTimeEntry(input: {
 }
 
 /* ---------------------------------------------------------------------------
- * Invoice from tracked time — mirrors convertQuoteToInvoice's structure and
+ * Invoice from tracked time, mirrors convertQuoteToInvoice's structure and
  * its accepted limitations (no DB transaction; sequential awaited calls with
  * early-return `fail()`). Reads go through the mock/live-aware data layer
  * (getProjectById, getPeople, getTasksByProject, getUnbilledTimeEntriesByProject,
@@ -185,10 +185,10 @@ export async function createInvoiceFromTimeEntries(
   const project = await getProjectById(parsed.data.projectId);
   if (!project) return fail("Projet introuvable.");
   if (project.billingType !== "hourly") {
-    return fail("Ce projet n'est pas facturé à l'heure — impossible de facturer du temps suivi.");
+    return fail("Ce projet n'est pas facturé à l'heure, impossible de facturer du temps suivi.");
   }
 
-  // Only entries that are still unbilled AND billable are eligible — this is
+  // Only entries that are still unbilled AND billable are eligible, this is
   // both the "don't double-bill" guard and the billable filter in one step.
   const unbilledById = new Map(
     (await getUnbilledTimeEntriesByProject(parsed.data.projectId)).map((e) => [e.id, e]),

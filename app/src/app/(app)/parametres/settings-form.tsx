@@ -62,7 +62,7 @@ export function SettingsForm({ initial }: { initial: CompanySettings }) {
         <CardHeader>
           <CardTitle>Paramètres financiers</CardTitle>
           <CardDescription>
-            Le taux de TVA et le pourcentage de réserve sont des hypothèses produit — à valider
+            Le taux de TVA et le pourcentage de réserve sont des hypothèses produit, à valider
             avec un comptable selon ton régime fiscal.
           </CardDescription>
         </CardHeader>

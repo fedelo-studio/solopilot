@@ -12,7 +12,7 @@ export default async function PipelinePage() {
   const grouped = groupByStage(deals);
   const clientById = new Map(clients.map((c) => [c.id, c]));
 
-  // We hide "won" and "lost" from the kanban — they get their own collapsed section.
+  // We hide "won" and "lost" from the kanban, they get their own collapsed section.
   const activeStages: DealStage[] = DEAL_STAGES.filter((s) => s !== "won" && s !== "lost") as DealStage[];
 
   const totalOpenWeighted = totalWeighted(
@@ -78,7 +78,7 @@ export default async function PipelinePage() {
         })}
       </div>
 
-      {/* Closed deals — collapsed strip */}
+      {/* Closed deals, collapsed strip */}
       <div className="mt-6 grid gap-3 md:grid-cols-2">
         {(["won", "lost"] as DealStage[]).map((stage) => {
           const deals = grouped[stage];

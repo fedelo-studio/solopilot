@@ -3,7 +3,7 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseReady } from "./env";
 
 /** Server-side Supabase client.
- *  Returns null when not configured — gives the rest of the app a chance
+ *  Returns null when not configured, gives the rest of the app a chance
  *  to fall back to mock data. */
 export async function createServerSupabase() {
   if (!isSupabaseReady) return null;
@@ -21,7 +21,7 @@ export async function createServerSupabase() {
             cookieStore.set(name, value, options);
           }
         } catch {
-          // Called from a Server Component — cookies can't be mutated. Safe to ignore.
+          // Called from a Server Component, cookies can't be mutated. Safe to ignore.
         }
       },
     },

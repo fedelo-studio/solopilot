@@ -1,13 +1,13 @@
 /** Shared line-totals math used by invoices and devis, both server-side
  *  (action validation) and client-side (live totals while editing).
  *
- *  Keep this module dependency-free so it can run anywhere — including the
- *  browser bundle of the invoice editor — without pulling in `server-only`. */
+ *  Keep this module dependency-free so it can run anywhere, including the
+ *  browser bundle of the invoice editor, without pulling in `server-only`. */
 
 export interface BillableLine {
   quantity: number;
   unitPrice: number;
-  /** VAT as a percentage (0 → 100). The product never invents a Swiss rate —
+  /** VAT as a percentage (0 → 100). The product never invents a Swiss rate –
    *  the user picks one per line, hence the explicit parameter. */
   vatRate: number;
 }
@@ -17,7 +17,7 @@ export interface LineTotals {
   subtotal: number;
   /** Sum of VAT amounts (each line's `lineTotal × vatRate / 100`). */
   vatAmount: number;
-  /** `subtotal + vatAmount` — what the client actually pays. */
+  /** `subtotal + vatAmount`, what the client actually pays. */
   total: number;
 }
 

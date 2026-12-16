@@ -15,7 +15,7 @@ import {
 import { setTaskStatus } from "@/app/actions/tasks";
 import { TASK_STATUSES, TASK_STATUS_LABELS, type TaskStatus } from "@/types/domain";
 
-/** Inline status menu for tasks — the kanban-card shortcut for moving a task
+/** Inline status menu for tasks, the kanban-card shortcut for moving a task
  *  without opening the edit form. Mirrors DealStageMenu exactly. */
 interface TaskStatusMenuProps {
   taskId: string;
@@ -47,7 +47,7 @@ export function TaskStatusMenu({ taskId, projectId, status, size = "sm" }: TaskS
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Changer le statut de la tâche — actuellement ${TASK_STATUS_LABELS[status]}`}
+        aria-label={`Changer le statut de la tâche, actuellement ${TASK_STATUS_LABELS[status]}`}
         onClick={(e) => e.stopPropagation()}
         className="inline-flex items-center gap-1 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:opacity-50"
         disabled={pending}

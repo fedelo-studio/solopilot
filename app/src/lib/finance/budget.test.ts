@@ -29,6 +29,8 @@ function expense(overrides: Partial<Expense> = {}): Expense {
     categoryId: "cat-1",
     link: { type: "none" },
     billable: false,
+    usage: "studio",
+    recurring: false,
     createdAt: new Date().toISOString(),
     ...overrides,
   };

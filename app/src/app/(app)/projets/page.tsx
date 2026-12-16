@@ -93,7 +93,7 @@ export default async function ProjetsPage() {
                           </div>
                         ) : null}
                       </TableCell>
-                      <TableCell>{client?.name ?? <span className="text-muted-foreground">—</span>}</TableCell>
+                      <TableCell>{client?.name ?? <span className="text-muted-foreground">–</span>}</TableCell>
                       <TableCell>
                         <ProjectStatusBadge status={p.status} />
                       </TableCell>

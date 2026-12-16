@@ -116,14 +116,14 @@ export interface ProjectMarginRow {
   cost: number;
   margin: number;
   marginPercent: number;
-  /** Hours tracked against the project — informational, not folded into `cost`/`margin`
+  /** Hours tracked against the project, informational, not folded into `cost`/`margin`
    *  (those stay budget-vs-expenses; tracked-time cost is a separate actuals view). */
   hoursLogged: number;
   timeCost: number;
 }
 
 /** Project profitability: sold − (internal budget + linked expenses).
- *  `timeEntries`/`people` feed the informational hours/time-cost columns only —
+ *  `timeEntries`/`people` feed the informational hours/time-cost columns only –
  *  they do not change `cost`/`margin`, see the comment on `ProjectMarginRow`. */
 export function projectMargins(
   projects: Project[],
@@ -164,7 +164,7 @@ export interface ProjectHoursRow {
   billablePercent: number;
 }
 
-/** Hours tracked per project (all-time — not windowed, matching `projectMargins`). */
+/** Hours tracked per project (all-time, not windowed, matching `projectMargins`). */
 export function hoursByProject(
   projects: Project[],
   clients: Client[],
@@ -199,7 +199,7 @@ export interface PersonHoursRow {
 }
 
 /** Hours tracked per person (all-time). Not the same as `capacityBand`, which
- *  compares a single week's entries against weekly capacity — this is a
+ *  compares a single week's entries against weekly capacity, this is a
  *  reporting rollup over whatever period `timeEntries` already covers. */
 export function hoursByPerson(people: Person[], timeEntries: TimeEntry[]): PersonHoursRow[] {
   return people
@@ -245,7 +245,7 @@ export interface TaskEstimateRow {
 }
 
 /** Estimated-vs-actual across every task that has an estimate, sorted by the
- *  biggest overrun/underrun first. Tasks without an estimate are excluded —
+ *  biggest overrun/underrun first. Tasks without an estimate are excluded –
  *  there's nothing to compare against. */
 export function estimateVsActualRows(
   projects: Project[],
@@ -270,7 +270,7 @@ export function estimateVsActualRows(
     .sort((a, b) => Math.abs(b.deltaHours) - Math.abs(a.deltaHours));
 }
 
-/** High-level totals — paid + outstanding revenue + expenses + net for the period. */
+/** High-level totals, paid + outstanding revenue + expenses + net for the period. */
 export function periodSummary(invoices: Invoice[], expenses: Expense[], monthsBack = 12) {
   const since = startOfMonth(subMonths(new Date(), monthsBack - 1));
   const usableInvoices = invoices.filter((i) => parseISO(i.issuedAt) >= since && i.status !== "cancelled" && i.status !== "draft");

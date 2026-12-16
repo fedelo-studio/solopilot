@@ -14,7 +14,7 @@ const clientsSeed: Client[] = [
     address: "Rue du Rhône 12, 1204 Genève",
     vatNumber: "CHE-123.456.789 TVA",
     defaultCurrency: "CHF",
-    notes: "Studio créatif partenaire — collabore régulièrement sur des projets MVP.",
+    notes: "Studio créatif partenaire, collabore régulièrement sur des projets MVP.",
     createdAt: tsOffset(-180),
   },
   {

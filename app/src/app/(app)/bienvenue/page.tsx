@@ -5,7 +5,7 @@ import { OnboardingWizard } from "./wizard";
 
 export default async function BienvenuePage() {
   const settings = await getCompanySettings();
-  // If the user has already set up their workspace, the wizard isn't useful —
+  // If the user has already set up their workspace, the wizard isn't useful –
   // bounce them to the dashboard.
   if (isOnboarded(settings)) {
     redirect("/dashboard");

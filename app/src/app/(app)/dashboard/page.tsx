@@ -95,7 +95,7 @@ export default async function DashboardPage() {
         description="Voilà où en est ton activité aujourd'hui. Tout est exprimé en CHF."
       />
 
-      {/* Top metrics — 4 cards */}
+      {/* Top metrics, 4 cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 [&>*]:enter-fade">
         <MetricCard
           label="Cash disponible"
@@ -132,7 +132,7 @@ export default async function DashboardPage() {
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-start justify-between space-y-0">
             <div>
-              <CardTitle>Projection de trésorerie — 90 jours</CardTitle>
+              <CardTitle>Projection de trésorerie, 90 jours</CardTitle>
               <CardDescription>
                 Confirmé · probable · hypothétique cumulés à partir du cash actuel.
               </CardDescription>

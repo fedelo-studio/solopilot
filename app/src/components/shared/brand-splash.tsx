@@ -12,7 +12,7 @@ interface BrandSplashProps {
 /** Full-bleed splash with the official SoloPilot logo at center.
  *
  *  When `loading` is true, the wordmark animates from a soft gray base to
- *  full color, left-to-right — like a progress bar painting itself. Loops.
+ *  full color, left-to-right, like a progress bar painting itself. Loops.
  *  Otherwise it sits static (used for 404, error fallback layouts). */
 export function BrandSplash({ loading = false, className, caption }: BrandSplashProps) {
   return (

@@ -57,7 +57,7 @@ export function AccountForm({ account }: Props) {
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Compte courant — PostFinance"
+              placeholder="Compte courant, PostFinance"
               required
               autoFocus
             />

@@ -111,7 +111,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
             <CardTitle className="text-sm">Source</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
-            <p>{deal.source ?? <span className="text-muted-foreground">—</span>}</p>
+            <p>{deal.source ?? <span className="text-muted-foreground">–</span>}</p>
             {deal.notes ? (
               <p className="rounded-md border border-border bg-muted/30 p-2 text-xs text-muted-foreground">
                 {deal.notes}
@@ -129,7 +129,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
           <CardHeader>
             <CardTitle>Dépenses liées</CardTitle>
             <CardDescription>
-              Ces dépenses sont attribuées à ce deal — elles réduisent la marge potentielle.
+              Ces dépenses sont attribuées à ce deal, elles réduisent la marge potentielle.
             </CardDescription>
           </CardHeader>
           <CardContent className="p-0">
@@ -147,7 +147,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
                   <TableRow key={e.id}>
                     <TableCell className="text-muted-foreground">{formatDate(e.date)}</TableCell>
                     <TableCell className="font-medium">{e.vendor}</TableCell>
-                    <TableCell className="text-muted-foreground">{e.description ?? "—"}</TableCell>
+                    <TableCell className="text-muted-foreground">{e.description ?? "–"}</TableCell>
                     <TableCell className="text-right">
                       <Money amount={e.amount} />
                     </TableCell>
@@ -196,7 +196,7 @@ function Row({ label, value }: { label: string; value?: string }) {
   return (
     <div className="flex justify-between">
       <span className="text-muted-foreground">{label}</span>
-      <span>{value ? formatRelativeDate(value) : "—"}</span>
+      <span>{value ? formatRelativeDate(value) : "–"}</span>
     </div>
   );
 }

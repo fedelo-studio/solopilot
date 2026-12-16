@@ -3,7 +3,7 @@ import { MOCK_USER_ID, dateOffset, tsOffset } from "./seed";
 import { makeMockStore, registerMockStore } from "./_store";
 
 const seed: TimeEntry[] = [
-  // Already billed — exercises the "unbilled" filter + double-billing guard.
+  // Already billed, exercises the "unbilled" filter + double-billing guard.
   {
     id: "te-1",
     userId: MOCK_USER_ID,
@@ -30,7 +30,7 @@ const seed: TimeEntry[] = [
     invoiceId: "i-2026-0042",
     createdAt: tsOffset(-13),
   },
-  // Unbilled, this week — feeds the weekly timesheet + invoice-from-time demo.
+  // Unbilled, this week, feeds the weekly timesheet + invoice-from-time demo.
   {
     id: "te-3",
     userId: MOCK_USER_ID,
@@ -63,7 +63,7 @@ const seed: TimeEntry[] = [
     personId: "pe-mia",
     date: dateOffset(-3),
     durationMinutes: 300,
-    description: "Illustrations — set 1",
+    description: "Illustrations, set 1",
     billable: true,
     createdAt: tsOffset(-3),
   },
@@ -75,7 +75,7 @@ const seed: TimeEntry[] = [
     personId: "pe-mia",
     date: dateOffset(-2),
     durationMinutes: 240,
-    description: "Illustrations — retouches",
+    description: "Illustrations, retouches",
     billable: true,
     createdAt: tsOffset(-2),
   },
@@ -123,7 +123,7 @@ const seed: TimeEntry[] = [
     personId: "pe-felipe",
     date: dateOffset(-30),
     durationMinutes: 480,
-    description: "Wireframes — sprint 1",
+    description: "Wireframes, sprint 1",
     billable: true,
     invoiceId: "i-2026-0041",
     createdAt: tsOffset(-30),

@@ -1,5 +1,5 @@
 /** Barrel exports for the mock dataset.
- *  Pages import from "@/lib/mock" to stay agnostic of the underlying data source —
+ *  Pages import from "@/lib/mock" to stay agnostic of the underlying data source –
  *  in vague 2 (Supabase), these exports will be swapped for server-fetched data. */
 
 export { mockClients, mockContacts } from "./clients";

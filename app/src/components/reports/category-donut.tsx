@@ -55,7 +55,7 @@ export function CategoryDonut({ slices }: { slices: CategoryBreakdownSlice[] }) 
           </PieChart>
         </ResponsiveContainer>
 
-        {/* Center label — swaps between TOTAL and the hovered slice */}
+        {/* Center label, swaps between TOTAL and the hovered slice */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
           {active ? (
             <>

@@ -8,7 +8,7 @@ interface EditPageShellProps {
   backHref: string;
   /** Label shown after the back chevron (e.g. "Retour à la fiche client"). */
   backLabel: ReactNode;
-  /** Page eyebrow — small uppercase context, e.g. "Client · Édition". */
+  /** Page eyebrow, small uppercase context, e.g. "Client · Édition". */
   eyebrow?: ReactNode;
   /** Main page title (entity name, invoice number, etc.). */
   title: string;

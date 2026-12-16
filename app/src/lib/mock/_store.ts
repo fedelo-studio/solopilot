@@ -1,12 +1,12 @@
 /* ---------------------------------------------------------------------------
- * Mock store — gives mock-mode fixtures real CRUD semantics.
+ * Mock store, gives mock-mode fixtures real CRUD semantics.
  *
  * Why this exists
  * ---------------
  * Before this module, every `lib/mock/*.ts` file exported a `const` array of
  * seed data, and every server action's "mock branch" was a no-op that just
  * called `revalidatePath`. Submitting a form looked successful but never
- * mutated state — the page rendered the same fixture again, so the user saw
+ * mutated state, the page rendered the same fixture again, so the user saw
  * "nothing works".
  *
  * Now: each mock file builds its store via `makeMockStore`. Server actions
@@ -16,7 +16,7 @@
  *
  * Module state survives across requests within a single Node process (Next
  * dev, `next start`, single-instance preview). Restarting the server resets
- * to fixtures — that's intentional for a demo dataset.
+ * to fixtures, that's intentional for a demo dataset.
  * ------------------------------------------------------------------------- */
 
 export interface MockEntity {
@@ -24,7 +24,7 @@ export interface MockEntity {
 }
 
 export interface MockStore<T extends MockEntity> {
-  /** Direct array reference — pages read from this. Always the same identity. */
+  /** Direct array reference, pages read from this. Always the same identity. */
   readonly items: T[];
   /** Append a new item. Returns the same item for convenience. */
   add(item: T): T;
@@ -34,7 +34,7 @@ export interface MockStore<T extends MockEntity> {
   remove(id: string): boolean;
   /** Find by id. Returns null when absent. */
   get(id: string): T | null;
-  /** Replace the whole collection — used by company settings (single row). */
+  /** Replace the whole collection, used by company settings (single row). */
   replaceAll(next: T[]): void;
 }
 
@@ -70,7 +70,7 @@ export function makeMockStore<T extends MockEntity>(seed: T[]): MockStore<T> {
 }
 
 /* ---------------------------------------------------------------------------
- * Generic delete registry — so `deleteOwnedRow` (which only knows the
+ * Generic delete registry, so `deleteOwnedRow` (which only knows the
  * Supabase table name) can dispatch to the right mock store in mock mode.
  * Each mock file registers itself with its Supabase table name.
  * ------------------------------------------------------------------------- */

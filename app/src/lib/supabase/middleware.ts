@@ -32,7 +32,7 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Protect /dashboard, /pipeline, etc. — redirect to /login if not authenticated.
+  // Protect /dashboard, /pipeline, etc., redirect to /login if not authenticated.
   const isAuthRoute = request.nextUrl.pathname.startsWith("/login");
   const isPublic = isAuthRoute || request.nextUrl.pathname.startsWith("/auth/callback");
 

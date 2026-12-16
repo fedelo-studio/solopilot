@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Hidden on mobile because the row collapses to a vertical stack at <md;
  * on small screens, the inputs' placeholders carry the meaning.
  *
- * Single source of truth — used by both `new-*` and `*-edit-form` flows for
+ * Single source of truth, used by both `new-*` and `*-edit-form` flows for
  * factures and devis. */
 interface LineItemsHeaderProps {
   className?: string;

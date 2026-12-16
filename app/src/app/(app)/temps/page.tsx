@@ -119,7 +119,7 @@ export default async function TempsPage({
 
           <Card>
             <CardHeader>
-              <CardTitle>Feuille de temps — {person?.name ?? "—"}</CardTitle>
+              <CardTitle>Feuille de temps, {person?.name ?? "–"}</CardTitle>
               <CardDescription>Clique une cellule pour ajouter une entrée ce jour-là.</CardDescription>
             </CardHeader>
             <CardContent>
@@ -138,7 +138,7 @@ export default async function TempsPage({
             <CardHeader>
               <CardTitle>Entrées de la semaine</CardTitle>
               <CardDescription>
-                {entries.length} entrée{entries.length > 1 ? "s" : ""} — modifie ou supprime ici.
+                {entries.length} entrée{entries.length > 1 ? "s" : ""}, modifie ou supprime ici.
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0">
@@ -166,9 +166,9 @@ export default async function TempsPage({
                       return (
                         <TableRow key={entry.id}>
                           <TableCell className="text-muted-foreground">{formatDate(entry.date)}</TableCell>
-                          <TableCell>{project?.name ?? "—"}</TableCell>
-                          <TableCell className="text-muted-foreground">{task?.title ?? "—"}</TableCell>
-                          <TableCell className="text-muted-foreground">{entry.description ?? "—"}</TableCell>
+                          <TableCell>{project?.name ?? "–"}</TableCell>
+                          <TableCell className="text-muted-foreground">{task?.title ?? "–"}</TableCell>
+                          <TableCell className="text-muted-foreground">{entry.description ?? "–"}</TableCell>
                           <TableCell className="text-right">
                             <Duration minutes={entry.durationMinutes} />
                           </TableCell>

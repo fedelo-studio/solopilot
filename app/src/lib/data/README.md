@@ -27,4 +27,4 @@ if dataMode === 'live'    → queries Supabase via createServerSupabase()
 
 ## Mapping conventions
 
-Every Supabase row goes through a `rowToX` mapper (see e.g. `clients.ts`). Mappers are pure, no I/O, dead simple — the only thing that matters is that snake_case becomes camelCase and dates stay ISO strings.
+Every Supabase row goes through a `rowToX` mapper (see e.g. `clients.ts`). Mappers are pure, no I/O, dead simple, the only thing that matters is that snake_case becomes camelCase and dates stay ISO strings.

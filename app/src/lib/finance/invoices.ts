@@ -1,7 +1,7 @@
 import { isBefore, parseISO } from "date-fns";
 import type { Invoice, InvoiceStatus } from "@/types/domain";
 
-/** Remaining balance — total minus paid. */
+/** Remaining balance, total minus paid. */
 export function balanceDue(invoice: Invoice): number {
   return Math.max(0, invoice.total - invoice.amountPaid);
 }

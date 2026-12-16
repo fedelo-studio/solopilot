@@ -12,7 +12,7 @@ interface Props {
   status: InvoiceStatus;
   /** Live-derived: overdue if past due date and not paid. */
   isOverdue: boolean;
-  /** Already fully paid via payments — disables mark-as-paid override. */
+  /** Already fully paid via payments, disables mark-as-paid override. */
   fullyPaid: boolean;
 }
 

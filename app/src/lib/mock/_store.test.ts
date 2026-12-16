@@ -12,7 +12,7 @@ describe("makeMockStore", () => {
     const seed: Widget[] = [{ id: "w-1", name: "Alpha", qty: 1 }];
     const store = makeMockStore<Widget>(seed);
     expect(store.items).toEqual(seed);
-    // Items is a stable reference — pages read from it across renders.
+    // Items is a stable reference, pages read from it across renders.
     const ref = store.items;
     store.add({ id: "w-2", name: "Beta", qty: 2 });
     expect(store.items).toBe(ref);

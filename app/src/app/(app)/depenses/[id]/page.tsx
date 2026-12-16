@@ -92,7 +92,7 @@ export default async function ExpenseDetailPage({ params }: { params: Promise<{ 
                 {category.name}
               </span>
             ) : (
-              <Badge variant="warning">À catégoriser</Badge>
+              <Badge>À catégoriser</Badge>
             )}
           </Row>
           <Row label="Refacturable">

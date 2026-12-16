@@ -25,9 +25,9 @@ export interface CashflowEntry {
   outflow: number;
   /** Net for the day. */
   net: number;
-  /** Confidence tier for this entry — drives the chart coloring. */
+  /** Confidence tier for this entry, drives the chart coloring. */
   confidence: Confidence;
-  /** Human label, e.g. "Facture #2026-0042 — Studio Lumen". */
+  /** Human label, e.g. "Facture #2026-0042, Studio Lumen". */
   label: string;
   /** Source kind for grouping. */
   source: "invoice" | "deal" | "expense" | "reserve";
@@ -47,7 +47,7 @@ export function projectCashflow(
   const horizon = addDays(today, horizonDays);
   const entries: CashflowEntry[] = [];
 
-  // 1) Confirmed: open invoices — money expected on their due date.
+  // 1) Confirmed: open invoices, money expected on their due date.
   for (const invoice of invoices.filter(isInvoiceOpen)) {
     const due = parseISO(invoice.dueDate);
     if (isBefore(due, today) || isBefore(due, horizon)) {
@@ -77,7 +77,7 @@ export function projectCashflow(
         outflow: 0,
         net: weighted,
         confidence: deal.probability >= 60 ? "probable" : "hypothetical",
-        label: `Deal — ${deal.title}`,
+        label: `Deal, ${deal.title}`,
         source: "deal",
       });
     }
@@ -207,7 +207,7 @@ export const SCENARIO_LABELS: Record<CashflowScenario, string> = {
 export const SCENARIO_DESCRIPTIONS: Record<CashflowScenario, string> = {
   pessimistic: "Uniquement les factures confirmées. Aucun deal n'est compté.",
   realistic: "Confirmé + deals pondérés par leur probabilité (vue par défaut).",
-  optimistic: "Tous les deals comptés à 100% — utile pour un plafond.",
+  optimistic: "Tous les deals comptés à 100%, utile pour un plafond.",
 };
 
 /** Apply a scenario to a baseline list of entries by adjusting how deal entries weigh in.
@@ -228,7 +228,7 @@ export function applyScenario(
     return entries.filter((e) => e.confidence === "confirmed");
   }
   // optimistic
-  const dealByLabel = new Map(deals.map((d) => [`Deal — ${d.title}`, d]));
+  const dealByLabel = new Map(deals.map((d) => [`Deal, ${d.title}`, d]));
   return entries.map((e) => {
     if (e.source !== "deal") return e;
     const deal = dealByLabel.get(e.label);
@@ -238,7 +238,7 @@ export function applyScenario(
       ...e,
       inflow: deal.estimatedAmount,
       net: deal.estimatedAmount,
-      confidence: "probable", // promote — still not confirmed
+      confidence: "probable", // promote, still not confirmed
     };
   });
 }

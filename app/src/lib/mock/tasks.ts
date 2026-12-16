@@ -67,7 +67,7 @@ const seed: Task[] = [
     userId: MOCK_USER_ID,
     projectId: "p-lumen-brand",
     assigneeId: "pe-felipe",
-    title: "Validation client — palette",
+    title: "Validation client, palette",
     status: "blocked",
     priority: "high",
     category: "Validation",

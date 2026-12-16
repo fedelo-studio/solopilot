@@ -1,4 +1,4 @@
-/** CSV export for report tables — not to be confused with `lib/finance/csv.ts`,
+/** CSV export for report tables, not to be confused with `lib/finance/csv.ts`,
  *  which parses an *imported* bank statement. This is the other direction:
  *  turning report rows into a CSV a spreadsheet can open. */
 
@@ -24,7 +24,7 @@ export function toCsv<T>(rows: readonly T[], columns: readonly CsvColumn<T>[]): 
   return [header, ...lines].join("\r\n");
 }
 
-/** Triggers a browser download of a CSV string. Client-side only — a UTF-8
+/** Triggers a browser download of a CSV string. Client-side only, a UTF-8
  *  BOM is prepended so Excel renders accented French characters correctly. */
 export function downloadCsv(filename: string, csv: string): void {
   const blob = new Blob([`﻿${csv}`], { type: "text/csv;charset=utf-8;" });

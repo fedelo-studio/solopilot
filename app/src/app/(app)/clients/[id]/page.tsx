@@ -164,7 +164,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                     <div className="font-medium">
                       {c.firstName} {c.lastName}
                     </div>
-                    <div className="text-xs text-muted-foreground">{c.role ?? "—"}</div>
+                    <div className="text-xs text-muted-foreground">{c.role ?? "–"}</div>
                   </div>
                   <div className="text-right text-xs text-muted-foreground">
                     {c.email ?? c.phone ?? ""}

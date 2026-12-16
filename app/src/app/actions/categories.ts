@@ -103,7 +103,7 @@ export async function deleteCategory(id: string): Promise<ActionResult> {
     id,
     paths: PATHS,
     mockSideEffect: () => {
-      // ON DELETE SET NULL — nullify on linked expenses
+      // ON DELETE SET NULL, nullify on linked expenses
       for (const e of mockExpensesStore.items) {
         if (e.categoryId === id) mockExpensesStore.update(e.id, { categoryId: undefined });
       }

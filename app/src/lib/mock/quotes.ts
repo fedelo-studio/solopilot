@@ -57,7 +57,7 @@ const seed: Quote[] = [
     issuedDays: -8,
     validInDays: 30,
     lines: [
-      { description: "Rétainer design produit — Q3 (3 mois)", quantity: 3, unitPrice: 8_000, vatRate: 8.1 },
+      { description: "Rétainer design produit, Q3 (3 mois)", quantity: 3, unitPrice: 8_000, vatRate: 8.1 },
     ],
     notes: "Proposition pour les sprints juillet-septembre. Validité 30 jours.",
   }),
@@ -71,8 +71,8 @@ const seed: Quote[] = [
     validInDays: 21,
     acceptedDays: -5,
     lines: [
-      { description: "Identité visuelle nouveau bureau — phase exploration", quantity: 1, unitPrice: 4_500, vatRate: 8.1 },
-      { description: "Identité visuelle — production finale", quantity: 1, unitPrice: 10_000, vatRate: 8.1 },
+      { description: "Identité visuelle nouveau bureau, phase exploration", quantity: 1, unitPrice: 4_500, vatRate: 8.1 },
+      { description: "Identité visuelle, production finale", quantity: 1, unitPrice: 10_000, vatRate: 8.1 },
     ],
   }),
   buildQuote({
@@ -84,7 +84,7 @@ const seed: Quote[] = [
     issuedDays: 0,
     validInDays: 30,
     lines: [
-      { description: "Refonte site vitrine — 6 pages", quantity: 1, unitPrice: 7_500, vatRate: 8.1 },
+      { description: "Refonte site vitrine, 6 pages", quantity: 1, unitPrice: 7_500, vatRate: 8.1 },
       { description: "Setup analytics + SEO basique", quantity: 1, unitPrice: 2_000, vatRate: 8.1 },
     ],
     notes: "À envoyer après le second call de découverte.",
@@ -98,8 +98,8 @@ const seed: Quote[] = [
     issuedDays: -3,
     validInDays: 30,
     lines: [
-      { description: "MVP SaaS B2B — phase 1 (discovery + prototype)", quantity: 1, unitPrice: 12_000, vatRate: 8.1 },
-      { description: "MVP SaaS B2B — phase 2 (build)", quantity: 1, unitPrice: 6_000, vatRate: 8.1 },
+      { description: "MVP SaaS B2B, phase 1 (discovery + prototype)", quantity: 1, unitPrice: 12_000, vatRate: 8.1 },
+      { description: "MVP SaaS B2B, phase 2 (build)", quantity: 1, unitPrice: 6_000, vatRate: 8.1 },
     ],
   }),
   buildQuote({
@@ -111,7 +111,7 @@ const seed: Quote[] = [
     validInDays: 30,
     declinedDays: -50,
     lines: [
-      { description: "Carte fidélité — refresh visuel", quantity: 1, unitPrice: 4_200, vatRate: 8.1 },
+      { description: "Carte fidélité, refresh visuel", quantity: 1, unitPrice: 4_200, vatRate: 8.1 },
     ],
     notes: "Refusé : budget non débloqué cette année.",
   }),

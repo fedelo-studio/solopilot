@@ -151,7 +151,7 @@ export function NewInvoiceForm({ clients, projects, defaultNumber, defaultVatRat
             </Select>
           </FormField>
 
-          <FormField label="Projet" hint="Optionnel — liera la facture au projet">
+          <FormField label="Projet" hint="Optionnel, liera la facture au projet">
             <Select value={projectId || "none"} onValueChange={(v) => setProjectId(v === "none" ? "" : v)}>
               <SelectTrigger>
                 <SelectValue placeholder="Aucun" />
@@ -208,7 +208,7 @@ export function NewInvoiceForm({ clients, projects, defaultNumber, defaultVatRat
                 className="grid gap-3 rounded-md border border-border bg-card p-3 md:grid-cols-[1fr_80px_120px_80px_120px_36px]"
               >
                 <Input
-                  placeholder="Description (ex. Refonte branding — acompte)"
+                  placeholder="Description (ex. Refonte branding, acompte)"
                   aria-label="Description"
                   value={line.description}
                   onChange={(e) => updateLine(line.id, { description: e.target.value })}

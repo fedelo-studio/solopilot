@@ -118,9 +118,9 @@ export function ProjectTasksTab({
                   return (
                     <TableRow key={entry.id}>
                       <TableCell className="text-muted-foreground">{formatDate(entry.date)}</TableCell>
-                      <TableCell>{person?.name ?? "—"}</TableCell>
-                      <TableCell className="text-muted-foreground">{task?.title ?? "—"}</TableCell>
-                      <TableCell className="text-muted-foreground">{entry.description ?? "—"}</TableCell>
+                      <TableCell>{person?.name ?? "–"}</TableCell>
+                      <TableCell className="text-muted-foreground">{task?.title ?? "–"}</TableCell>
+                      <TableCell className="text-muted-foreground">{entry.description ?? "–"}</TableCell>
                       <TableCell className="text-right">
                         <Duration minutes={entry.durationMinutes} />
                       </TableCell>

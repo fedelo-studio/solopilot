@@ -1,6 +1,6 @@
 /** Centralised access to Supabase env vars + a derived "ready" flag.
  *
- *  The app must keep working when Supabase isn't configured — that lets
+ *  The app must keep working when Supabase isn't configured, that lets
  *  Felipe explore the UI before creating his Supabase project. We use the
  *  `isSupabaseReady` flag to gate auth checks and data fetches in vague 2.
  */
