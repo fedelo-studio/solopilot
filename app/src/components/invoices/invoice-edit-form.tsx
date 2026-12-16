@@ -184,7 +184,7 @@ export function InvoiceEditForm({ invoice, clients, projects }: Props) {
           {lines.map((line) => (
             <div
               key={line.id}
-              className="grid gap-3 rounded-md border border-border bg-card p-3 md:grid-cols-[1fr_80px_120px_80px_120px_36px]"
+              className="surface-card grid gap-3 rounded-md p-3 md:grid-cols-[1fr_80px_120px_80px_120px_36px]"
             >
               <Input
                 placeholder="Description"

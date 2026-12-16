@@ -17,8 +17,9 @@ export function DealCard({ deal, client, className }: DealCardProps) {
   const weighted = weightedValue(deal);
   return (
     <article
+      data-surface="card"
       className={cn(
-        "group rounded-md border border-border bg-card p-3 shadow-card transition-all hover:border-foreground/20 hover:shadow-md focus-within:shadow-focus",
+        "surface-card group rounded-md p-3 transition-shadow hover:shadow-raised focus-within:shadow-focus",
         className,
       )}
     >

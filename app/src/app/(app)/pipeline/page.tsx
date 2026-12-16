@@ -101,7 +101,7 @@ export default async function PipelinePage() {
                   return (
                     <li
                       key={d.id}
-                      className="flex items-center justify-between rounded-md px-2 py-1.5 hover:bg-card"
+                      className="flex items-center justify-between rounded-md px-2 py-1.5 hover:bg-accent"
                     >
                       <span className="truncate text-foreground/90">
                         {d.title}

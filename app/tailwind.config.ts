@@ -122,10 +122,16 @@ const config: Config = {
       },
       boxShadow: {
         // Calm Fedelo-style elevation. `card` is the canonical resting state for surfaces.
-        sm: "0 1px 0 0 hsl(var(--foreground) / 0.06)",
+        // Les noms Tailwind pointent sur les cinq niveaux : aucune ombre hors système.
+        DEFAULT: "var(--shadow-card)",
+        sm: "var(--shadow-card)",
         card: "var(--shadow-card)",
-        md: "0 8px 24px -12px hsl(var(--foreground) / 0.18)",
-        lg: "0 1px 0 0 hsl(var(--foreground) / 0.06), 0 30px 80px -40px hsl(var(--foreground) / 0.20)",
+        md: "var(--shadow-raised)",
+        raised: "var(--shadow-raised)",
+        lg: "var(--shadow-modal)",
+        xl: "var(--shadow-modal)",
+        modal: "var(--shadow-modal)",
+        field: "var(--shadow-field)",
         // Plus de halo orange (interdit du studio) : ombre de carte neutre.
         hot: "var(--shadow-card)",
         panel: "var(--shadow-panel)",

@@ -119,7 +119,7 @@ export default async function AujourdhuiPage() {
 
 function Kpi({ label, value, hint }: { label: string; value: number; hint?: string }) {
   return (
-    <div className="rounded-card bg-card p-5 shadow-card">
+    <div data-surface="card" className="surface-card rounded-card p-5">
       <div className="text-meta text-muted-foreground">{label}</div>
       <div className="t-display mt-1 text-4xl tabular-nums">{value}</div>
       {hint ? <div className="mt-1 truncate text-meta text-muted-foreground">{hint}</div> : null}

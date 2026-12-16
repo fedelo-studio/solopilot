@@ -28,7 +28,7 @@ export function TaskCard({ task, projectId, people, assignee, entries }: TaskCar
   const estimate = taskEstimateVsActual(task, entries);
 
   return (
-    <article className="group rounded-md border border-border bg-card p-3 shadow-card transition-all hover:border-foreground/20 hover:shadow-md">
+    <article data-surface="card" className="surface-card group rounded-md p-3 transition-shadow hover:shadow-raised">
       <div className="flex items-start justify-between gap-2">
         <TaskFormDialog
           projectId={projectId}
