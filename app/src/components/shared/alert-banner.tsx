@@ -3,24 +3,20 @@ import { AlertTriangle, Info, AlertOctagon } from "lucide-react";
 import type { Alert as DomainAlert } from "@/types/domain";
 import { formatRelativeDate } from "@/lib/finance/format";
 
-/* Editorial alert, Linear / Stripe inspired.
- * Background stays card-white; severity is conveyed by a thin left rail,
- * a small color dot and the icon tint. No pastel washes. */
+/* Alert: a card on a panel, a flat inset inside a card (surface-card).
+ * No outline; severity is carried by the thin left rail and the icon tint. */
 const SEVERITY_STYLES = {
   info: {
-    container: "border-probable-line",
     rail: "bg-probable",
     icon: "text-probable",
     Icon: Info,
   },
   warning: {
-    container: "border-warning-line",
     rail: "bg-warning",
     icon: "text-warning",
     Icon: AlertTriangle,
   },
   danger: {
-    container: "border-danger-line",
     rail: "bg-danger",
     icon: "text-danger",
     Icon: AlertOctagon,
@@ -28,12 +24,11 @@ const SEVERITY_STYLES = {
 } as const;
 
 export function AlertCard({ alert, className }: { alert: DomainAlert; className?: string }) {
-  const { container, rail, icon, Icon } = SEVERITY_STYLES[alert.severity];
+  const { rail, icon, Icon } = SEVERITY_STYLES[alert.severity];
   return (
     <div
       className={cn(
-        "relative flex items-start gap-3 overflow-hidden rounded-lg border bg-card px-4 py-3 transition-colors",
-        container,
+        "surface-card relative flex items-start gap-3 overflow-hidden rounded-lg px-4 py-3",
         className,
       )}
     >

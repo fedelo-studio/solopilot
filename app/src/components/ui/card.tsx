@@ -6,18 +6,18 @@ import { cn } from "@/lib/utils";
  * `interactive` adds hover affordance + focus ring for cards that act as links.
  * Use sparingly: a card should only look interactive if it actually navigates. */
 const cardVariants = cva(
-  "rounded-card bg-card text-card-foreground shadow-card",
+  "surface-card rounded-card text-card-foreground",
   {
     variants: {
       interactive: {
-        true: "transition-all hover:-translate-y-px hover:shadow-md focus-visible:outline-none focus-visible:shadow-focus",
+        true: "transition-[box-shadow,translate] hover:-translate-y-px hover:shadow-raised focus-visible:outline-none focus-visible:shadow-focus",
         false: "",
       },
       tone: {
         default: "",
         muted: "bg-muted/30",
         // Used to flag a hot/urgent card (e.g. an overdue invoice card)
-        hot: "shadow-card",
+        hot: "",
       },
     },
     defaultVariants: { interactive: false, tone: "default" },
@@ -32,6 +32,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, interactive, tone, ...props }, ref) => (
     <div
       ref={ref}
+      data-surface="card"
       className={cn(cardVariants({ interactive, tone }), className)}
       {...props}
     />

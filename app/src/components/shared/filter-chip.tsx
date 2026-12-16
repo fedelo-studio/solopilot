@@ -19,7 +19,7 @@ export function FilterChip({
       aria-current={active ? "page" : undefined}
       className={cn(
         "inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-        active ? "bg-foreground text-background" : "bg-muted text-ink-2 hover:text-foreground",
+        active ? "bg-foreground text-background" : "surface-inset text-ink-2 hover:text-foreground",
       )}
     >
       {label}

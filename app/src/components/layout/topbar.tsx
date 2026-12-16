@@ -104,7 +104,7 @@ export function Topbar({ companyName, ownerName }: TopbarProps) {
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
-          className="group inline-flex h-9 flex-1 items-center gap-2 rounded-[10px] bg-muted px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:ml-auto md:max-w-xs"
+          className="group inline-flex h-9 flex-1 items-center gap-2 field rounded-[10px] px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:ml-auto md:max-w-xs"
           aria-label="Rechercher (⌘K)"
         >
           <MagnifyingGlassIcon size={18} weight="light" aria-hidden />

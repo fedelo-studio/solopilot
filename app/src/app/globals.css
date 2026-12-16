@@ -104,18 +104,34 @@
     --t-base: 180ms;
     --t-slow: 320ms;
 
+    /* Élévation : cinq niveaux, chacun sa surface ET son ombre.
+     *   0 canvas  #e8e8e4  aucun            le fond derrière la coque
+     *   1 panneau #f6f6f4  shadow-panel     la zone de travail
+     *   2 carte   #ffffff  shadow-card      posée sur un panneau, jamais sur une carte
+     *   3 levé    #ffffff  shadow-raised    carte survolée ou déplacée
+     *   4 menu    #ffffff  shadow-pop       menus, listes, infobulles
+     *   5 modale  #ffffff  shadow-modal     dialogues et tiroirs, sur un voile
+     * Creux (#efefec dans une carte, blanc cerclé sur un panneau) : champs,
+     * pistes, lignes groupées. Une surface ne se pose jamais sur la même
+     * surface : une carte dans une carte devient un creux, sans ombre. */
     --shadow-panel: 0 1px 1px rgba(8, 8, 8, .03), 0 6px 16px -6px rgba(8, 8, 8, .06), 0 24px 48px -24px rgba(8, 8, 8, .10);
-    --shadow-card: 0 1px 2px rgba(8, 8, 8, .04), 0 4px 12px -4px rgba(8, 8, 8, .06);
+    --shadow-card: 0 1px 2px rgba(8, 8, 8, .05), 0 8px 20px -12px rgba(8, 8, 8, .12);
+    --shadow-raised: 0 2px 4px rgba(8, 8, 8, .06), 0 14px 28px -14px rgba(8, 8, 8, .20);
     --shadow-pop: 0 2px 4px rgba(8, 8, 8, .06), 0 16px 40px -8px rgba(8, 8, 8, .18);
+    --shadow-modal: 0 4px 8px rgba(8, 8, 8, .06), 0 32px 64px -16px rgba(8, 8, 8, .28);
+    --shadow-field: inset 0 0 0 1px rgba(8, 8, 8, .10), 0 1px 2px rgba(8, 8, 8, .04);
+    --shadow-field-hover: inset 0 0 0 1px rgba(8, 8, 8, .22), 0 1px 2px rgba(8, 8, 8, .04);
+    --inset-on-panel: 60 8% 90.2%;      /* #e8e8e4 : un creux posé sur le panneau */
+    --scrim: 0 0% 3.1% / .45;
   }
 
   .dark {
     --canvas: 0 0% 3.1%;
     --background: 60 2.9% 6.9%;
     --foreground: 60 10% 96.1%;
-    --card: 60 2.2% 8.8%;
+    --card: 60 2.6% 10.4%;              /* #1b1b1a, un cran net au-dessus du panneau */
     --card-foreground: 60 10% 96.1%;
-    --popover: 60 2.2% 8.8%;
+    --popover: 60 3.3% 11.8%;           /* #1f1f1d */
     --popover-foreground: 60 10% 96.1%;
 
     --primary: 60 10% 96.1%;
@@ -126,7 +142,7 @@
     --muted: 60 4.3% 4.5%;
     --muted-foreground: 60 2.9% 59.2%;
     --ink-2: 60 4.1% 71.4%;
-    --accent: 60 3.3% 11.8%;
+    --accent: 60 3.7% 15.9%;            /* #2a2a27 survol, au-dessus de la carte */
     --accent-foreground: 60 10% 96.1%;
 
     --destructive: 355 60% 49%;
@@ -169,9 +185,17 @@
     --danger-soft: 352 50.8% 12%;
     --danger-line: 355 21.3% 23.9%;
 
-    --shadow-panel: 0 0 0 1px rgba(245, 245, 242, .04), 0 24px 48px -24px rgba(0, 0, 0, .7);
-    --shadow-card: 0 0 0 1px rgba(245, 245, 242, .03);
-    --shadow-pop: 0 0 0 1px rgba(245, 245, 242, .06), 0 16px 40px -8px rgba(0, 0, 0, .8);
+    /* En sombre l'ombre ne se voit pas : le niveau se lit à la surface qui
+     * s'éclaircit et au liseré de lumière en haut. */
+    --shadow-panel: inset 0 1px 0 rgba(245, 245, 242, .04), 0 24px 48px -24px rgba(0, 0, 0, .7);
+    --shadow-card: inset 0 1px 0 rgba(245, 245, 242, .05), 0 1px 2px rgba(0, 0, 0, .4);
+    --shadow-raised: inset 0 1px 0 rgba(245, 245, 242, .08), 0 12px 24px -12px rgba(0, 0, 0, .7);
+    --shadow-pop: inset 0 1px 0 rgba(245, 245, 242, .08), 0 16px 40px -8px rgba(0, 0, 0, .8);
+    --shadow-modal: inset 0 1px 0 rgba(245, 245, 242, .08), 0 32px 64px -16px rgba(0, 0, 0, .9);
+    --shadow-field: inset 0 0 0 1px rgba(245, 245, 242, .09);
+    --shadow-field-hover: inset 0 0 0 1px rgba(245, 245, 242, .20);
+    --inset-on-panel: 60 4.3% 4.5%;
+    --scrim: 0 0% 0% / .6;
   }
 }
 @layer base {
@@ -404,4 +428,46 @@
       opacity: 0 !important;
     }
   }
+}
+
+/* ============================================================
+   Surfaces : les règles d'élévation, appliquées une fois ici pour
+   qu'aucune page n'ait à choisir un fond ou une ombre.
+   :where() garde la spécificité d'une classe : une utilité Tailwind
+   posée sur le composant gagne toujours.
+   ============================================================ */
+@layer components {
+  /* Niveau 2 : la carte. Dans une carte, un menu ou une modale elle
+     devient un creux à plat : jamais blanc sur blanc. */
+  .surface-card {
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-card);
+  }
+  :where([data-surface]) .surface-card {
+    background: hsl(var(--muted));
+    box-shadow: none;
+  }
+
+  /* Champ : blanc cerclé sur un panneau, creux dans une carte. */
+  .field {
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-field);
+  }
+  .field:hover { box-shadow: var(--shadow-field-hover); }
+  :where([data-surface]) .field {
+    background: hsl(var(--muted));
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+  :where([data-surface]) .field:hover { box-shadow: inset 0 0 0 1px hsl(var(--input)); }
+
+  /* Un champ dans un creux (ligne de facture dans une carte) remonte au blanc. */
+  :where([data-surface]) :where(.surface-card, .surface-inset) .field {
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-field);
+  }
+  :where([data-surface]) :where(.surface-card, .surface-inset) .field:hover { box-shadow: var(--shadow-field-hover); }
+
+  /* Creux sans saisie : piste d'onglets, filtre, ligne groupée. */
+  .surface-inset { background: hsl(var(--inset-on-panel)); }
+  :where([data-surface]) .surface-inset { background: hsl(var(--muted)); }
 }

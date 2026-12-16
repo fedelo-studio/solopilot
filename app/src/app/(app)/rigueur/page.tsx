@@ -42,7 +42,7 @@ export default async function RigueurPage() {
           <h2 id="a-trancher" className="text-base font-medium">À trancher</h2>
           <ul className="grid items-start gap-4 lg:grid-cols-2">
             {failing.map((c, i) => (
-              <li key={c.id} className="rounded-card bg-card p-5 shadow-card">
+              <li key={c.id} data-surface="card" className="surface-card rounded-card p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <h3 className="font-medium">{c.title}</h3>

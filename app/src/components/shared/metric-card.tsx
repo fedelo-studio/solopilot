@@ -50,7 +50,7 @@ export function MetricCard({
   return (
     <Card
       className={cn(
-        "group relative overflow-hidden transition-shadow hover:shadow-md",
+        "group relative overflow-hidden transition-shadow hover:shadow-raised",
         className,
       )}
     >
