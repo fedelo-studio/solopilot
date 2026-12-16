@@ -42,8 +42,8 @@ export function UsageSelect({
         <SelectTrigger
           aria-label={`Usage de la dépense ${vendor}`}
           className={cn(
-            "h-8 w-[8.5rem] gap-2 whitespace-nowrap",
-            value === "a_verifier" && "border-transparent bg-hot-soft text-hot-ink",
+            "h-8 w-[8.5rem]",
+            value === "a_verifier" && "bg-hot-soft text-hot-ink hover:border-transparent",
           )}
         >
           <SelectValue />
