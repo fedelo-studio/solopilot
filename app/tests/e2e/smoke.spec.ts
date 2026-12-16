@@ -6,6 +6,9 @@ import { expect, test } from "@playwright/test";
  *  In live mode, redirect-to-login is expected; we accept either case. */
 
 const PAGES: Array<{ path: string; heading: RegExp; allowLogin?: boolean }> = [
+  { path: "/aujourdhui", heading: /Aujourd/i, allowLogin: true },
+  { path: "/studio", heading: /Projets/i, allowLogin: true },
+  { path: "/studio/inthezone", heading: /InTheZone/, allowLogin: true },
   { path: "/dashboard", heading: /Bonjour/i, allowLogin: true },
   { path: "/pipeline", heading: /Pipeline/i, allowLogin: true },
   { path: "/clients", heading: /Clients/i, allowLogin: true },
@@ -28,7 +31,7 @@ for (const { path, heading, allowLogin } of PAGES) {
     if (allowLogin && page.url().endsWith("/login")) {
       await expect(page.getByText(/Se connecter|Lien magique/i)).toBeVisible();
     } else {
-      await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+      await expect(page.getByRole("heading", { name: heading, level: 1 })).toBeVisible();
     }
   });
 }
