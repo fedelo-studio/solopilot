@@ -32,7 +32,7 @@ export default async function AujourdhuiPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader title="Aujourd’hui" description={longNowInZurich()} className="mb-0" />
+      <PageHeader eyebrow="Pilote" title="Aujourd’hui" description={longNowInZurich()} className="mb-0" />
 
       {urgent && urgentLate ? (
         <p className="flex items-start gap-2.5 text-sm">

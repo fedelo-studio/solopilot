@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FilterChip } from "@/components/shared/filter-chip";
 import { PageHeader } from "@/components/shared/page-header";
 import { StepsTable } from "@/components/pilotage/steps-table";
 import { getStudioProjects } from "@/lib/data";
@@ -24,15 +25,16 @@ export default async function StudioProjectsPage({ searchParams }: Props) {
   return (
     <div className="space-y-6">
       <PageHeader
+        eyebrow="Pilote"
         title="Projets"
         description="Lu dans projets.json et les journaux, chaque matin à 8 h"
         className="mb-0"
       />
 
       <nav aria-label="Filtrer par état" className="flex flex-wrap gap-2">
-        <Chip href="/studio" active={!filter} label="Tous" count={projects.length} />
+        <FilterChip href="/studio" active={!filter} label="Tous" count={projects.length} />
         {STUDIO_STATUSES.filter((s) => counts[s] > 0).map((s) => (
-          <Chip
+          <FilterChip
             key={s}
             href={`/studio?statut=${encodeURIComponent(s)}`}
             active={filter === s}
@@ -47,18 +49,3 @@ export default async function StudioProjectsPage({ searchParams }: Props) {
   );
 }
 
-function Chip({ href, active, label, count }: { href: string; active: boolean; label: string; count: number }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "inline-flex h-8 items-center gap-2 rounded-full px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-        active ? "bg-foreground text-background" : "bg-muted text-ink-2 hover:text-foreground",
-      )}
-    >
-      {label}
-      <span className="tabular-nums opacity-70">{count}</span>
-    </Link>
-  );
-}

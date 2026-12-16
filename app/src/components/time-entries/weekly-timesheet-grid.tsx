@@ -34,7 +34,7 @@ export function WeeklyTimesheetGrid({ entries, projects, tasksByProject, people,
     rows.set(key, {
       projectId: entry.projectId,
       taskId: entry.taskId,
-      label: `${project?.name ?? "Projet"}${task ? ` — ${task.title}` : ""}`,
+      label: `${project?.name ?? "Projet"}${task ? `, ${task.title}` : ""}`,
     });
   }
 
@@ -88,7 +88,7 @@ export function WeeklyTimesheetGrid({ entries, projects, tasksByProject, people,
                             type="button"
                             className="rounded-sm px-1.5 py-0.5 text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            {minutes > 0 ? <Duration minutes={minutes} className="text-foreground" /> : "—"}
+                            {minutes > 0 ? <Duration minutes={minutes} className="text-foreground" /> : "–"}
                           </button>
                         }
                       />

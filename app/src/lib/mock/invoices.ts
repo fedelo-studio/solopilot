@@ -56,7 +56,7 @@ const seed: Invoice[] = [
     issuedDays: -10,
     dueDays: 20,
     lines: [
-      { description: "Refonte branding — acompte 50%", quantity: 1, unitPrice: 11_000, vatRate: 8.1 },
+      { description: "Refonte branding, acompte 50%", quantity: 1, unitPrice: 11_000, vatRate: 8.1 },
     ],
   }),
   buildInvoice({
@@ -68,7 +68,7 @@ const seed: Invoice[] = [
     issuedDays: -45,
     dueDays: -15,
     lines: [
-      { description: "Site corporate — acompte initial", quantity: 1, unitPrice: 8_750, vatRate: 8.1 },
+      { description: "Site corporate, acompte initial", quantity: 1, unitPrice: 8_750, vatRate: 8.1 },
     ],
   }),
   buildInvoice({
@@ -80,7 +80,7 @@ const seed: Invoice[] = [
     issuedDays: -22,
     dueDays: 8,
     lines: [
-      { description: "Site corporate — sprint design", quantity: 1, unitPrice: 4_800, vatRate: 8.1 },
+      { description: "Site corporate, sprint design", quantity: 1, unitPrice: 4_800, vatRate: 8.1 },
     ],
   }),
   buildInvoice({
@@ -91,7 +91,7 @@ const seed: Invoice[] = [
     issuedDays: -52,
     dueDays: -22,
     lines: [
-      { description: "Landing page — solde final", quantity: 1, unitPrice: 3_200, vatRate: 8.1 },
+      { description: "Landing page, solde final", quantity: 1, unitPrice: 3_200, vatRate: 8.1 },
     ],
     notes: "Relance envoyée, en attente de paiement.",
   }),
@@ -104,7 +104,7 @@ const seed: Invoice[] = [
     issuedDays: -68,
     dueDays: -38,
     lines: [
-      { description: "Concept identité — phase exploration", quantity: 1, unitPrice: 2_500, vatRate: 8.1 },
+      { description: "Concept identité, phase exploration", quantity: 1, unitPrice: 2_500, vatRate: 8.1 },
     ],
   }),
   buildInvoice({
@@ -116,7 +116,7 @@ const seed: Invoice[] = [
     issuedDays: -5,
     dueDays: 25,
     lines: [
-      { description: "Identité bureau — concept final", quantity: 1, unitPrice: 2_000, vatRate: 8.1 },
+      { description: "Identité bureau, concept final", quantity: 1, unitPrice: 2_000, vatRate: 8.1 },
     ],
   }),
   buildInvoice({
@@ -138,7 +138,7 @@ const seed: Invoice[] = [
     issuedDays: -280,
     dueDays: -250,
     lines: [
-      { description: "Refonte carte — fee global", quantity: 1, unitPrice: 3_200, vatRate: 7.7 },
+      { description: "Refonte carte, fee global", quantity: 1, unitPrice: 3_200, vatRate: 7.7 },
     ],
   }),
   buildInvoice({
@@ -149,7 +149,7 @@ const seed: Invoice[] = [
     issuedDays: 0,
     dueDays: 30,
     lines: [
-      { description: "Audit UX produit — prévision", quantity: 1, unitPrice: 5_500, vatRate: 8.1 },
+      { description: "Audit UX produit, prévision", quantity: 1, unitPrice: 5_500, vatRate: 8.1 },
     ],
     notes: "À envoyer après signature de la proposition.",
   }),

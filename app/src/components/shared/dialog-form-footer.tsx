@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { DialogClose, DialogFooter } from "@/components/ui/dialog";
 
 interface DialogFormFooterProps {
-  /** `useTransition` pending flag — disables both buttons. */
+  /** `useTransition` pending flag, disables both buttons. */
   pending: boolean;
   /** Label shown on the primary button when idle (e.g. "Créer le client"). */
   submitLabel: string;
@@ -12,10 +12,10 @@ interface DialogFormFooterProps {
   cancelLabel?: string;
   /** Extra condition to disable the submit button (beyond `pending`). */
   disableSubmit?: boolean;
-  /** Submit button variant — defaults to primary. */
+  /** Submit button variant, defaults to primary. */
   submitVariant?: "default" | "destructive" | "hot";
   /** When provided, the primary button is `type="button"` and calls `onSubmit`
-   *  on click — useful for dialogs that don't wrap their action in a `<form>`
+   *  on click, useful for dialogs that don't wrap their action in a `<form>`
    *  (e.g. quote → invoice conversion). When omitted, the button is
    *  `type="submit"` and relies on the surrounding form. */
   onSubmit?: () => void;

@@ -2,7 +2,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-/* Card surface — one canonical resting state, with optional interactive treatment.
+/* Card surface, one canonical resting state, with optional interactive treatment.
  * `interactive` adds hover affordance + focus ring for cards that act as links.
  * Use sparingly: a card should only look interactive if it actually navigates. */
 const cardVariants = cva(

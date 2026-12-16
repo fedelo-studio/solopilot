@@ -27,6 +27,7 @@ export default async function RigueurPage() {
   return (
     <div className="space-y-8">
       <PageHeader
+        eyebrow="Pilote"
         title="Rigueur"
         description={
           failing.length === 0
@@ -39,7 +40,7 @@ export default async function RigueurPage() {
       {failing.length > 0 ? (
         <section aria-labelledby="a-trancher" className="space-y-3">
           <h2 id="a-trancher" className="text-base font-medium">À trancher</h2>
-          <ul className="grid gap-4 lg:grid-cols-2">
+          <ul className="grid items-start gap-4 lg:grid-cols-2">
             {failing.map((c, i) => (
               <li key={c.id} className="rounded-card bg-card p-5 shadow-card">
                 <div className="flex items-start justify-between gap-4">

@@ -93,7 +93,7 @@ export default function LoginPage() {
             </p>
             {!isSupabaseReady ? (
               <p className="text-xs text-warning">
-                Mode démo — l'authentification réelle s'activera après configuration de
+                Mode démo, l'authentification réelle s'activera après configuration de
                 Supabase (voir <code className="rounded bg-muted px-1">.env.local.example</code>).
               </p>
             ) : null}

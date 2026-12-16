@@ -23,10 +23,10 @@ interface Props {
   defaultPersonId?: string;
 }
 
-/** Client-side-only timer — no "running timer" state is persisted server-side.
+/** Client-side-only timer, no "running timer" state is persisted server-side.
  *  Starting/stopping just anchors a local Date.now() and, on stop, writes a
  *  real time entry via the same `createTimeEntry` action manual entry uses.
- *  Trade-off: doesn't survive a closed tab or a different device — acceptable
+ *  Trade-off: doesn't survive a closed tab or a different device, acceptable
  *  for a single-operator tool, and avoids inventing recovery/notification
  *  infra for an ephemeral concept. */
 export function TimerWidget({ projects, tasksByProject, people, defaultPersonId }: Props) {

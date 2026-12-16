@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface FormActionsProps {
-  /** `useTransition` pending flag — disables both buttons. */
+  /** `useTransition` pending flag, disables both buttons. */
   pending: boolean;
   /** Label shown on the primary submit button when idle. Defaults to "Enregistrer". */
   submitLabel?: string;
@@ -17,7 +17,7 @@ interface FormActionsProps {
   onCancel?: () => void;
   /** Hide the cancel button entirely (e.g. in modal forms). */
   hideCancel?: boolean;
-  /** Submit button variant — defaults to the standard primary. */
+  /** Submit button variant, defaults to the standard primary. */
   submitVariant?: "default" | "destructive";
   className?: string;
 }

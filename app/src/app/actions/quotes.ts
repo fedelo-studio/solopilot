@@ -294,7 +294,7 @@ export async function convertQuoteToInvoice(
     if (linesError) return fail(linesError.message);
   }
 
-  // 5. Stamp the quote — accepted + convert linkage.
+  // 5. Stamp the quote, accepted + convert linkage.
   const { error: quoteUpdateError } = await supabase
     .from("quotes")
     .update({

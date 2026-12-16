@@ -11,7 +11,7 @@ import "@/lib/mock";
 import { deleteFromMock } from "@/lib/mock/_store";
 
 /** Resolve the authenticated user id, or null in mock mode.
- *  Internal — prefer `getAuthedSession()` from any caller. */
+ *  Internal, prefer `getAuthedSession()` from any caller. */
 async function requireUserId(): Promise<string | null> {
   if (!isLive) return "user-felipe"; // mock user in mock mode
   const supabase = await createServerSupabase();
@@ -82,7 +82,7 @@ function flattenFieldErrors(
   return out;
 }
 
-/** Pull the first issue's message — handy for action results that surface a
+/** Pull the first issue's message, handy for action results that surface a
  *  single top-level error message instead of inline field errors. */
 export function firstError(result: ParseResult<unknown>): string {
   if (result.success) return "Validation échouée";
@@ -111,7 +111,7 @@ export async function getAuthedSession(): Promise<
   return { ok: true, session: { mode: "live", userId, supabase } };
 }
 
-/** Convenience — revalidate several paths in one go. */
+/** Convenience, revalidate several paths in one go. */
 export function revalidateMany(paths: readonly string[]): void {
   for (const p of paths) revalidatePath(p);
 }

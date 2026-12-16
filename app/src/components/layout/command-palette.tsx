@@ -173,12 +173,12 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 
   useEffect(() => {
     function handler(e: KeyboardEvent) {
-      // Cmd/Ctrl + K — open palette
+      // Cmd/Ctrl + K, open palette
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpen((o) => !o);
       }
-      // ? — open shortcuts overlay (when not typing in a field)
+      // ?, open shortcuts overlay (when not typing in a field)
       if (
         e.key === "?" &&
         !e.metaKey && !e.ctrlKey && !e.altKey &&

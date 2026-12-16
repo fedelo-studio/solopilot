@@ -120,7 +120,7 @@ export default async function ComptesPage() {
                 {transactions.slice(0, 50).map((t) => (
                   <TableRow key={t.id}>
                     <TableCell className="text-muted-foreground">{formatDate(t.date)}</TableCell>
-                    <TableCell>{accountById.get(t.accountId)?.name ?? "—"}</TableCell>
+                    <TableCell>{accountById.get(t.accountId)?.name ?? "–"}</TableCell>
                     <TableCell>{t.label}</TableCell>
                     <TableCell className="text-right">
                       <Money

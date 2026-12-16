@@ -116,7 +116,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
           <Card>
             <CardHeader>
               <CardTitle>Lignes</CardTitle>
-              <CardDescription>{quote.lines.length} ligne(s) — TVA calculée par ligne.</CardDescription>
+              <CardDescription>{quote.lines.length} ligne(s), TVA calculée par ligne.</CardDescription>
             </CardHeader>
             <CardContent className="p-0">
               <Table>

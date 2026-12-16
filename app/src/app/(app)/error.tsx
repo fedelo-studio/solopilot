@@ -23,7 +23,7 @@ export default function ErrorBoundary({
       </div>
       <h2 className="t-display text-2xl">Quelque chose s'est mal passé.</h2>
       <p className="max-w-md text-sm text-muted-foreground">
-        Le cockpit a rencontré une erreur. Tu peux réessayer — si ça persiste, recharge la page.
+        Le cockpit a rencontré une erreur. Tu peux réessayer, si ça persiste, recharge la page.
       </p>
       <div className="flex gap-2">
         <Button onClick={() => reset()}>Réessayer</Button>

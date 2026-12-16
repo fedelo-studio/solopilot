@@ -2,9 +2,9 @@ import type { InvoicePayment } from "@/types/domain";
 import { MOCK_USER_ID, tsOffset, dateOffset } from "./seed";
 import { makeMockStore, registerMockStore } from "./_store";
 
-/** Historical payments — one per paid invoice in mock data.
+/** Historical payments, one per paid invoice in mock data.
  *  Mock mode mutates these via the store (record-payment dialog) AND keeps
- *  the linked invoice's amount_paid in sync — see actions/invoices.ts. */
+ *  the linked invoice's amount_paid in sync, see actions/invoices.ts. */
 const seed: InvoicePayment[] = [
   {
     id: "ip-i-2026-0041",

@@ -144,7 +144,7 @@ export async function deleteTask(input: { id: string; projectId: string }): Prom
   return deleteOwnedRow({ table: "tasks", id: input.id, paths: [`/projets/${input.projectId}`] });
 }
 
-/* Lightweight status-change action — mirrors setDealStage. Powers
+/* Lightweight status-change action, mirrors setDealStage. Powers
  * TaskStatusMenu so moving a task across the kanban doesn't require
  * resubmitting the full task form. */
 const TaskStatusSchema = z.object({

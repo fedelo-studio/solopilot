@@ -11,6 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { FilterChip } from "@/components/shared/filter-chip";
 import { PageHeader } from "@/components/shared/page-header";
 import { Money } from "@/components/shared/money";
 import { MetricCard } from "@/components/shared/metric-card";
@@ -103,9 +104,9 @@ export default async function DepensesPage({ searchParams }: Props) {
       </div>
 
       <nav aria-label="Filtrer par usage" className="mb-4 flex flex-wrap gap-2">
-        <UsageChip href="/depenses" active={!filter} label="Toutes" count={expenses.length} />
+        <FilterChip href="/depenses" active={!filter} label="Toutes" count={expenses.length} />
         {EXPENSE_USAGES.map((u) => (
-          <UsageChip
+          <FilterChip
             key={u}
             href={`/depenses?usage=${u}`}
             active={filter === u}
@@ -161,15 +162,15 @@ export default async function DepensesPage({ searchParams }: Props) {
                       </TableCell>
                       <TableCell>
                         {category ? (
-                          <span className="inline-flex items-center gap-1.5 text-sm">
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm">
                             <span
-                              className="h-2 w-2 rounded-full"
+                              className="h-2 w-2 shrink-0 rounded-full"
                               style={{ backgroundColor: category.color }}
                             />
                             {category.name}
                           </span>
                         ) : (
-                          <Badge variant="warning">À catégoriser</Badge>
+                          <Badge>À catégoriser</Badge>
                         )}
                       </TableCell>
                       <TableCell>
@@ -197,18 +198,3 @@ export default async function DepensesPage({ searchParams }: Props) {
   );
 }
 
-function UsageChip({ href, active, label, count }: { href: string; active: boolean; label: string; count: number }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "inline-flex h-8 items-center gap-2 rounded-full px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-        active ? "bg-foreground text-background" : "bg-muted text-ink-2 hover:text-foreground",
-      )}
-    >
-      {label}
-      <span className="tabular-nums opacity-70">{count}</span>
-    </Link>
-  );
-}

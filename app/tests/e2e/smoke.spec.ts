@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-/** Smoke tests — visit each top-level page and assert the page heading.
+/** Smoke tests, visit each top-level page and assert the page heading.
  *  These run against mock data (the dev server runs in mock mode unless
  *  .env.local provides Supabase credentials and DATA_MODE=live).
  *  In live mode, redirect-to-login is expected; we accept either case. */
@@ -98,7 +98,7 @@ test("recomputing alerts works without crashing and documents the new rules", as
   await expect(page.getByText(/Capacité dépassée/i).first()).toBeVisible();
   await expect(page.getByText(/Temps facturable non facturé/i).first()).toBeVisible();
   await page.getByRole("button", { name: /Recalculer les alertes/i }).click();
-  // Either "À jour" or an "N nouvelle(s), N résolue(s)" message shows up — never a crash.
+  // Either "À jour" or an "N nouvelle(s), N résolue(s)" message shows up, never a crash.
   await expect(page.getByText(/À jour|nouvelle|résolue/i)).toBeVisible();
 });
 

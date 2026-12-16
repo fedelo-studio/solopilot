@@ -140,7 +140,7 @@ export default async function RapportsPage() {
         </CardContent>
       </Card>
 
-      {/* Time summary — toutes périodes, dérivé des entrées de temps suivies. */}
+      {/* Time summary, toutes périodes, dérivé des entrées de temps suivies. */}
       <div className="mb-6 grid gap-4 md:grid-cols-2">
         <MetricCard
           label="Heures suivies"
@@ -222,7 +222,7 @@ export default async function RapportsPage() {
             <CardTitle>Marges par projet</CardTitle>
             <CardDescription>
               Marge = budget vendu − (budget interne + dépenses liées). Heures et coût du temps sont
-              informatifs — ils n&apos;entrent pas dans le calcul de la marge.
+              informatifs, ils n&apos;entrent pas dans le calcul de la marge.
             </CardDescription>
           </div>
           <ExportCsvButton
@@ -256,7 +256,7 @@ export default async function RapportsPage() {
                         {project.name}
                       </Link>
                     </TableCell>
-                    <TableCell className="text-muted-foreground">{client?.name ?? "—"}</TableCell>
+                    <TableCell className="text-muted-foreground">{client?.name ?? "–"}</TableCell>
                     <TableCell className="text-right">
                       <Money amount={project.soldBudget} />
                     </TableCell>
@@ -326,7 +326,7 @@ export default async function RapportsPage() {
                         <Link href={`/projets/${r.project.id}`} className="font-medium hover:underline">
                           {r.project.name}
                         </Link>
-                        <div className="text-meta text-muted-foreground">{r.client?.name ?? "—"}</div>
+                        <div className="text-meta text-muted-foreground">{r.client?.name ?? "–"}</div>
                       </TableCell>
                       <TableCell className="text-right">
                         <Duration minutes={r.hours * 60} />
@@ -345,7 +345,7 @@ export default async function RapportsPage() {
           <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
             <div>
               <CardTitle>Heures par personne</CardTitle>
-              <CardDescription>Utilisation — toutes périodes.</CardDescription>
+              <CardDescription>Utilisation, toutes périodes.</CardDescription>
             </div>
             <ExportCsvButton
               csv={toCsv(personHours, HOURS_BY_PERSON_COLUMNS)}

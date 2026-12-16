@@ -73,15 +73,15 @@ export default async function BudgetsPage() {
             return (
               <Card key={b.id}>
                 <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="flex min-w-0 items-center gap-2 text-base">
+                  <div className="flex items-start justify-between gap-2">
+                    <CardTitle className="flex min-w-0 items-baseline gap-2 text-base leading-snug">
                       {cat ? (
                         <span
-                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                          className="h-2.5 w-2.5 shrink-0 translate-y-[-1px] rounded-full"
                           style={{ backgroundColor: cat.color }}
                         />
                       ) : null}
-                      <span className="truncate">{cat?.name ?? "Catégorie"}</span>
+                      <span className="min-w-0 break-words">{cat?.name ?? "Catégorie"}</span>
                     </CardTitle>
                     <div className="flex shrink-0 items-center gap-1">
                       <Badge variant={badge.variant}>{badge.label}</Badge>

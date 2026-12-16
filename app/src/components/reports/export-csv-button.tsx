@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { downloadCsv } from "@/lib/csv-export";
 
 interface ExportCsvButtonProps {
-  /** Pre-built CSV string — build it server-side with `toCsv(rows, columns)`.
+  /** Pre-built CSV string, build it server-side with `toCsv(rows, columns)`.
    *  `columns` contain functions, which can't cross the Server→Client boundary,
    *  so only the resulting string is passed down here. */
   csv: string;

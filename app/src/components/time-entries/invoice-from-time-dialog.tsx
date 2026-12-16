@@ -35,7 +35,7 @@ interface Props {
   project: Project;
   people: Person[];
   tasks: Task[];
-  /** Unbilled, billable entries for this project — the only eligible pool. */
+  /** Unbilled, billable entries for this project, the only eligible pool. */
   entries: TimeEntry[];
   /** Company default VAT rate, for the live totals preview. */
   vatRate?: number;
@@ -144,7 +144,7 @@ export function InvoiceFromTimeDialog({ project, people, tasks, entries, vatRate
                   />
                   <span className="truncate">
                     <span className="text-muted-foreground">{formatDate(entry.date)}</span>{" "}
-                    {task?.title ?? "Sans tâche"} — {person?.name ?? "—"}
+                    {task?.title ?? "Sans tâche"}, {person?.name ?? "–"}
                   </span>
                 </span>
                 <Duration minutes={entry.durationMinutes} className="shrink-0 text-muted-foreground" />

@@ -65,7 +65,7 @@ export function capacityBand(person: Person, weekEntries: TimeEntry[]): Capacity
 
 /** Actual tracked-time cost at each person's CURRENT cost rate. Deliberately
  *  kept separate from `projectMargin` (a planned figure) rather than folded
- *  in automatically — surfacing it as its own metric avoids silently
+ *  in automatically, surfacing it as its own metric avoids silently
  *  redefining what "Marge projetée" means. */
 export function timeCost(entries: TimeEntry[], people: Person[]): number {
   const rateById = new Map(people.map((p) => [p.id, p.costRate]));
@@ -75,7 +75,7 @@ export function timeCost(entries: TimeEntry[], people: Person[]): number {
   );
 }
 
-/** Relocated, byte-identical formula from the project detail page — the one
+/** Relocated, byte-identical formula from the project detail page, the one
  *  bounded context that didn't yet have a pure/tested finance module. */
 export function projectMargin(
   project: Project,
@@ -96,7 +96,7 @@ export interface TimeInvoiceLine extends BillableLine {
 /** Groups billable time entries into invoice lines and resolves a rate per
  *  entry: `project.hourlyRate` wins, else the person's `billableRate`. If a
  *  group mixes entries whose resolved rate differs, the line's `unitPrice` is
- *  a blended `totalAmount / totalHours` — still financially correct, since
+ *  a blended `totalAmount / totalHours`, still financially correct, since
  *  `quantity × unitPrice` reproduces the exact billed amount. */
 export function buildTimeEntryInvoiceLines(
   entries: TimeEntry[],

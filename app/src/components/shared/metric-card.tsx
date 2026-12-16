@@ -7,7 +7,7 @@ type Tone = "neutral" | "confirmed" | "probable" | "hypothetical" | "warning" | 
 
 interface MetricCardProps {
   label: string;
-  /** Numeric value — rendered as money if `asMoney`, otherwise as a locale-formatted number. */
+  /** Numeric value, rendered as money if `asMoney`, otherwise as a locale-formatted number. */
   value: number;
   currency?: string;
   /** Optional secondary line below the value. */
@@ -17,7 +17,7 @@ interface MetricCardProps {
   /** Percentage change vs previous period; positive = green by convention. */
   delta?: number;
   deltaLabel?: string;
-  /** Tone applied to the value — drives color, not background. */
+  /** Tone applied to the value, drives color, not background. */
   tone?: Tone;
   className?: string;
   asMoney?: boolean;
@@ -32,7 +32,7 @@ const TONE_CLASS: Record<Tone, string> = {
   danger: "text-danger",
 };
 
-/* MetricCard — the canonical at-a-glance KPI tile for SoloPilot.
+/* MetricCard, the canonical at-a-glance KPI tile for SoloPilot.
  * Tone colors the numeric value; the hot top-stripe is decorative only
  * (motion-reduced users get a static treatment). */
 export function MetricCard({
@@ -54,7 +54,7 @@ export function MetricCard({
         className,
       )}
     >
-      {/* Hot top-stripe — Fedelo accent moment. Decorative only; reduced-motion
+      {/* Hot top-stripe, Fedelo accent moment. Decorative only; reduced-motion
           users see a static no-op (scale-x-0 stays). */}
       <span
         aria-hidden

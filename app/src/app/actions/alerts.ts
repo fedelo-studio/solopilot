@@ -23,7 +23,7 @@ import { mockId, nowIso } from "@/lib/mock/_store";
 import type { Alert } from "@/types/domain";
 
 /** Recompute alerts from current workspace state and sync the alerts table.
- *  Idempotent — running it twice in a row leaves the same set of alerts in the table.
+ *  Idempotent, running it twice in a row leaves the same set of alerts in the table.
  *
  *  Strategy:
  *    1. Compute seeds from pure function.

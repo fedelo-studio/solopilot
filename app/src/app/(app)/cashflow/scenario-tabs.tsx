@@ -106,7 +106,7 @@ export function ScenarioTabs({ entries, startingCash, deals, horizonDays }: Scen
 
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>Trajectoire — {SCENARIO_LABELS[scenario].toLowerCase()}</CardTitle>
+          <CardTitle>Trajectoire, {SCENARIO_LABELS[scenario].toLowerCase()}</CardTitle>
           <CardDescription>
             Trois trajectoires cumulées : confirmé seul · confirmé + probable · tout.
           </CardDescription>
@@ -121,7 +121,7 @@ export function ScenarioTabs({ entries, startingCash, deals, horizonDays }: Scen
           const t = summary.byTier[tier];
           return (
             <Card key={tier} className="p-5">
-              {/* Eyebrow title — coloured dot + mono label, no stretched pill */}
+              {/* Eyebrow title, coloured dot + mono label, no stretched pill */}
               <div className="mb-4 flex items-center gap-2">
                 <span
                   className={cn("h-1.5 w-1.5 rounded-full", TIER_DOT[tier])}
@@ -186,10 +186,10 @@ export function ScenarioTabs({ entries, startingCash, deals, horizonDays }: Scen
                       <ConfidencePill tier={e.confidence} />
                     </TableCell>
                     <TableCell className="text-right">
-                      {e.inflow > 0 ? <Money amount={e.inflow} className="text-confirmed" /> : "—"}
+                      {e.inflow > 0 ? <Money amount={e.inflow} className="text-confirmed" /> : "–"}
                     </TableCell>
                     <TableCell className="text-right">
-                      {e.outflow > 0 ? <Money amount={-e.outflow} tone="auto" /> : "—"}
+                      {e.outflow > 0 ? <Money amount={-e.outflow} tone="auto" /> : "–"}
                     </TableCell>
                     <TableCell className="text-right">
                       <Money amount={e.net} tone="auto" />

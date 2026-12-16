@@ -36,7 +36,7 @@ interface ComputeArgs {
   projects: Project[];
   people: Person[];
   timeEntries: TimeEntry[];
-  /** Used by the cash_low alert. Defaults to 5'000 CHF — configurable later. */
+  /** Used by the cash_low alert. Defaults to 5'000 CHF, configurable later. */
   cashLowThreshold?: number;
   /** Days without activity before a deal becomes "stale". Defaults to 30. */
   dealStaleDays?: number;
@@ -48,7 +48,7 @@ interface ComputeArgs {
   unbilledStaleDays?: number;
 }
 
-/** Pure compute — produces a list of alerts from the current state of the workspace.
+/** Pure compute, produces a list of alerts from the current state of the workspace.
  *  Deterministic: given the same input, the same alerts come out (same `key`). */
 export function computeAlerts({
   invoices,
@@ -90,7 +90,7 @@ export function computeAlerts({
       type: "expense_uncategorized",
       severity: "warning",
       title: "Dépense sans catégorie",
-      body: `${expense.vendor} — ${formatMoney(expense.amount)} à classer.`,
+      body: `${expense.vendor}, ${formatMoney(expense.amount)} à classer.`,
       relatedType: "expense",
       relatedId: expense.id,
     });
@@ -122,7 +122,7 @@ export function computeAlerts({
     }
   }
 
-  // ── Stale deals — open with no recent activity ──────────────────────────
+  // ── Stale deals, open with no recent activity ──────────────────────────
   for (const deal of deals) {
     if (deal.stage === "won" || deal.stage === "lost") continue;
     // We treat `createdAt` as a proxy for last activity until we track updates.
@@ -133,7 +133,7 @@ export function computeAlerts({
       type: "deal_stale",
       severity: "info",
       title: `Deal sans activité depuis ${daysSince} jours`,
-      body: `${deal.title} — relance recommandée.`,
+      body: `${deal.title}, relance recommandée.`,
       relatedType: "deal",
       relatedId: deal.id,
     });
@@ -152,7 +152,7 @@ export function computeAlerts({
     });
   }
 
-  // ── Project hour budgets — near limit / exceeded ────────────────────────
+  // ── Project hour budgets, near limit / exceeded ────────────────────────
   for (const project of projects) {
     if (project.budgetHours == null || project.budgetHours <= 0) continue;
     const projectEntries = timeEntries.filter((e) => e.projectId === project.id);
@@ -163,7 +163,7 @@ export function computeAlerts({
         key: `project_hours_exceeded:${project.id}`,
         type: "project_hours_exceeded",
         severity: "danger",
-        title: `Budget d'heures dépassé — ${project.name}`,
+        title: `Budget d'heures dépassé, ${project.name}`,
         body: `${pct}% du budget consommé (${project.budgetHours} h prévues).`,
         relatedType: "project",
         relatedId: project.id,
@@ -173,7 +173,7 @@ export function computeAlerts({
         key: `project_hours_near_limit:${project.id}`,
         type: "project_hours_near_limit",
         severity: pct >= 90 ? "danger" : "warning",
-        title: `Budget d'heures proche de la limite — ${project.name}`,
+        title: `Budget d'heures proche de la limite, ${project.name}`,
         body: `${pct}% du budget consommé (${project.budgetHours} h prévues).`,
         relatedType: "project",
         relatedId: project.id,
@@ -191,7 +191,7 @@ export function computeAlerts({
       key: `project_deadline_approaching:${project.id}`,
       type: "project_deadline_approaching",
       severity: daysUntil <= 2 ? "danger" : "warning",
-      title: `Échéance proche — ${project.name}`,
+      title: `Échéance proche, ${project.name}`,
       body:
         daysUntil === 0
           ? "Livraison prévue aujourd'hui."
@@ -217,7 +217,7 @@ export function computeAlerts({
       key: `person_capacity_exceeded:${person.id}:${format(weekStart, "yyyy-MM-dd")}`,
       type: "person_capacity_exceeded",
       severity: "warning",
-      title: `Capacité dépassée — ${person.name}`,
+      title: `Capacité dépassée, ${person.name}`,
       body: `${pct}% de la capacité hebdomadaire consommé (${person.weeklyCapacityHours} h/semaine).`,
       relatedType: "person",
       relatedId: person.id,
@@ -238,7 +238,7 @@ export function computeAlerts({
       key: `unbilled_time_stale:${project.id}`,
       type: "unbilled_time_stale",
       severity: daysSince >= unbilledStaleDays * 2 ? "danger" : "warning",
-      title: `Temps facturable non facturé — ${project.name}`,
+      title: `Temps facturable non facturé, ${project.name}`,
       body: `${hoursLogged(unbilled).toFixed(1)} h non facturées depuis ${daysSince} jours.`,
       relatedType: "project",
       relatedId: project.id,

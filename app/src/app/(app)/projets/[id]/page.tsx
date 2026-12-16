@@ -89,7 +89,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         />
       </div>
 
-      {/* Time & progress — derived from tasks + time entries, not stored fields. */}
+      {/* Time & progress, derived from tasks + time entries, not stored fields. */}
       <Card className="mb-6">
         <CardHeader>
           <CardTitle>Temps & avancement</CardTitle>
@@ -131,7 +131,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               </>
             ) : (
               <p className="text-xs text-muted-foreground">
-                Pas de budget d'heures défini — modifie le projet pour en fixer un.
+                Pas de budget d'heures défini, modifie le projet pour en fixer un.
               </p>
             )}
           </div>
@@ -150,7 +150,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       <Card className="mb-6">
         <CardHeader>
           <CardTitle>Dépenses liées</CardTitle>
-          <CardDescription>{expenses.length} mouvement(s) — impactent directement la marge.</CardDescription>
+          <CardDescription>{expenses.length} mouvement(s), impactent directement la marge.</CardDescription>
         </CardHeader>
         <CardContent className="p-0">
           {expenses.length === 0 ? (
@@ -170,7 +170,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                   <TableRow key={e.id}>
                     <TableCell className="text-muted-foreground">{formatDate(e.date)}</TableCell>
                     <TableCell className="font-medium">{e.vendor}</TableCell>
-                    <TableCell className="text-muted-foreground">{e.description ?? "—"}</TableCell>
+                    <TableCell className="text-muted-foreground">{e.description ?? "–"}</TableCell>
                     <TableCell className="text-right">
                       <Money amount={e.amount} />
                     </TableCell>

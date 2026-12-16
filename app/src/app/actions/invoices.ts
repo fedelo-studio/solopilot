@@ -127,7 +127,7 @@ export async function createInvoice(input: InvoiceCreateInput): Promise<ActionRe
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// V5 — Status transitions, payments, reminders
+// V5, Status transitions, payments, reminders
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PaymentSchema = z.object({
@@ -197,7 +197,7 @@ const StatusSchema = z.object({
 });
 
 /** Manually transition an invoice's status (e.g., mark as sent or cancelled).
- *  Note: 'paid' is normally set by the trigger when payments reach the total —
+ *  Note: 'paid' is normally set by the trigger when payments reach the total –
  *  but the user can still force it here, e.g. for legacy data. */
 export async function setInvoiceStatus(input: z.input<typeof StatusSchema>): Promise<ActionResult> {
   const parsed = parseInput(StatusSchema, input);
@@ -316,7 +316,7 @@ export async function updateInvoice(
   return ok(null);
 }
 
-/** Record that the client was reminded today. Currently only stamps the date —
+/** Record that the client was reminded today. Currently only stamps the date –
  *  email integration is delegated to the edge function (see supabase/functions/invoice-reminders). */
 export async function sendReminder(invoiceId: string): Promise<ActionResult> {
   const session = await getAuthedSession();

@@ -3,7 +3,7 @@ import { Money } from "./money";
 import { cn } from "@/lib/utils";
 import type { Confidence } from "@/types/domain";
 
-/* Small in-card numeric snapshot — paired with a confidence tier badge.
+/* Small in-card numeric snapshot, paired with a confidence tier badge.
  * Used inside the cashflow projection card and any "in N days" breakdown. */
 interface KpiSnapshotProps {
   label: string;

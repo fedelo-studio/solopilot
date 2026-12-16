@@ -1,7 +1,7 @@
 import { isBefore, parseISO } from "date-fns";
 import type { Quote, QuoteStatus } from "@/types/domain";
 
-/** Derived live status — promotes `sent` to `expired` if past validUntil. */
+/** Derived live status, promotes `sent` to `expired` if past validUntil. */
 export function liveQuoteStatus(quote: Quote): QuoteStatus {
   if (quote.status !== "sent") return quote.status;
   if (quote.validUntil && isBefore(parseISO(quote.validUntil), new Date())) return "expired";

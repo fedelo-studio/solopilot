@@ -50,7 +50,7 @@ export function Topbar({ companyName, ownerName }: TopbarProps) {
     }
   }, []);
 
-  // Global Cmd+K / Ctrl+K — opens the palette from anywhere in the app shell.
+  // Global Cmd+K / Ctrl+K, opens the palette from anywhere in the app shell.
   // Also handles `?` to navigate to /aide (Raycast-style).
   useEffect(() => {
     function handler(e: KeyboardEvent) {
@@ -99,7 +99,7 @@ export function Topbar({ companyName, ownerName }: TopbarProps) {
           </nav>
         ) : null}
 
-        {/* Search trigger — opens command palette. Mimics the Input primitive's
+        {/* Search trigger, opens command palette. Mimics the Input primitive's
             visual rest state so the topbar reads as "ready to type". */}
         <button
           type="button"

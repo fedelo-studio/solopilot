@@ -228,7 +228,7 @@ describe("buildTimeEntryInvoiceLines", () => {
 
   it("blends unitPrice when a group mixes entries at different resolved rates", () => {
     // No project.hourlyRate override, so each entry resolves to its own
-    // person's billableRate (100 for a, 150 for b) — grouped together via
+    // person's billableRate (100 for a, 150 for b), grouped together via
     // single_line, the amount must still equal quantity × blended unitPrice.
     const p = project({ hourlyRate: undefined });
     const entries = [

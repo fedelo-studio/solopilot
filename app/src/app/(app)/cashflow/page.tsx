@@ -19,7 +19,7 @@ export default async function CashflowPage() {
     <div className="mx-auto max-w-7xl">
       <PageHeader
         eyebrow="Pilotage"
-        title="Cashflow — 90 jours"
+        title="Cashflow, 90 jours"
         description="Trois scénarios pour cadrer la fourchette : du pire cas confirmé au meilleur cas signé."
       />
 
@@ -28,7 +28,7 @@ export default async function CashflowPage() {
       <p className="mt-6 text-xs text-muted-foreground">
         Hypothèses produit : les deals sont projetés à la valeur pondérée (réaliste) ou pleine
         (optimiste) sur leur date de paiement attendue. Aucune règle fiscale n'est appliquée
-        automatiquement — à valider avec un comptable.
+        automatiquement, à valider avec un comptable.
       </p>
     </div>
   );

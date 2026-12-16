@@ -1,18 +1,18 @@
 /**
- * SoloPilot — Domain Types
+ * SoloPilot, Domain Types
  *
  * Single source of truth for business entities.
  * These mirror the Supabase schema 1:1 (see /supabase/migrations/0001_init.sql).
  *
  * All monetary amounts are stored as numbers in the entity's native `currency`.
- * No conversion happens here — that's a UI/formatter concern.
+ * No conversion happens here, that's a UI/formatter concern.
  */
 
 export type Currency = "CHF" | "EUR" | "USD";
 
 export type ID = string;
 
-/** Confidence tier — used to color and group amounts in cashflow & dashboard. */
+/** Confidence tier, used to color and group amounts in cashflow & dashboard. */
 export type Confidence = "confirmed" | "probable" | "hypothetical";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -40,7 +40,7 @@ export interface Client {
 export interface Contact {
   id: ID;
   userId: ID;
-  clientId?: ID; // optional — a contact can exist standalone
+  clientId?: ID; // optional, a contact can exist standalone
   firstName: string;
   lastName: string;
   role?: string;
@@ -54,7 +54,7 @@ export interface Contact {
 // Pipeline
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Deal stages — order matters: it drives the pipeline kanban left-to-right. */
+/** Deal stages, order matters: it drives the pipeline kanban left-to-right. */
 export const DEAL_STAGES = [
   "lead",
   "qualified",
@@ -65,7 +65,7 @@ export const DEAL_STAGES = [
 ] as const;
 export type DealStage = (typeof DEAL_STAGES)[number];
 
-/** Human-readable French labels — used everywhere in UI. */
+/** Human-readable French labels, used everywhere in UI. */
 export const DEAL_STAGE_LABELS: Record<DealStage, string> = {
   lead: "Lead",
   qualified: "Qualifié",
@@ -78,13 +78,13 @@ export const DEAL_STAGE_LABELS: Record<DealStage, string> = {
 export interface Deal {
   id: ID;
   userId: ID;
-  /** Nullable — a deal can exist on a prospect that isn't yet a client. */
+  /** Nullable, a deal can exist on a prospect that isn't yet a client. */
   clientId?: ID;
   title: string;
   stage: DealStage;
   estimatedAmount: number;
   currency: Currency;
-  /** 0–100 — used to compute weighted value. */
+  /** 0–100, used to compute weighted value. */
   probability: number;
   expectedSignatureDate?: string;
   expectedPaymentDate?: string;
@@ -114,7 +114,7 @@ export interface Project {
   id: ID;
   userId: ID;
   clientId: ID;
-  /** Optional — a project can be created without a parent deal. */
+  /** Optional, a project can be created without a parent deal. */
   dealId?: ID;
   name: string;
   description?: string;
@@ -127,7 +127,7 @@ export interface Project {
   billingType: ProjectBillingType;
   /** Overrides each person's billableRate when invoicing tracked time, if set. */
   hourlyRate?: number;
-  /** Planned hours for the project — unset means hour budget isn't tracked. */
+  /** Planned hours for the project, unset means hour budget isn't tracked. */
   budgetHours?: number;
   tags?: string[];
   startDate?: string;
@@ -137,7 +137,7 @@ export interface Project {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// People — lightweight roster. NOT tied to Supabase auth: no logins, no
+// People, lightweight roster. NOT tied to Supabase auth: no logins, no
 // invites, no role-based permissions. Just enough to attribute time entries
 // and task assignment to a person (the studio owner or a subcontractor).
 // ─────────────────────────────────────────────────────────────────────────────
@@ -182,7 +182,7 @@ export interface Task {
   id: ID;
   userId: ID;
   projectId: ID;
-  /** Optional — a task can be unassigned. */
+  /** Optional, a task can be unassigned. */
   assigneeId?: ID;
   title: string;
   description?: string;
@@ -197,7 +197,7 @@ export interface Task {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Time entries — attributed to a person, optionally to a task. `invoiceId`
+// Time entries, attributed to a person, optionally to a task. `invoiceId`
 // is set once tracked time has been rolled into an invoice (mirrors quotes'
 // `convertedInvoiceId`) so an entry can never be billed twice.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -206,7 +206,7 @@ export interface TimeEntry {
   id: ID;
   userId: ID;
   projectId: ID;
-  /** Optional — time can be logged against a project without a specific task. */
+  /** Optional, time can be logged against a project without a specific task. */
   taskId?: ID;
   personId: ID;
   date: string;
@@ -239,7 +239,7 @@ export interface InvoiceLine {
   quantity: number;
   unitPrice: number;
   /** Configurable VAT rate (e.g. 8.1 for Switzerland standard).
-   *  We make no fiscal assumption — this is user-configured. */
+   *  We make no fiscal assumption, this is user-configured. */
   vatRate: number;
   total: number; // quantity * unitPrice (pre-VAT)
 }
@@ -268,7 +268,7 @@ export interface Invoice {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Quotes (Devis) — pre-invoice document signed by the client.
+// Quotes (Devis), pre-invoice document signed by the client.
 // Once accepted, a quote converts into a real invoice (and optionally a project).
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -315,7 +315,7 @@ export interface Quote {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Invoice payments — individual payment records that aggregate into amountPaid.
+// Invoice payments, individual payment records that aggregate into amountPaid.
 // The Supabase trigger sync_invoice_payment_totals keeps invoices.amount_paid
 // and invoices.status in sync automatically.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -419,7 +419,7 @@ export interface Transaction {
   userId: ID;
   accountId: ID;
   date: string;
-  amount: number; // always positive — direction is in `kind`
+  amount: number; // always positive, direction is in `kind`
   label: string;
   kind: TransactionKind;
   linkedInvoiceId?: ID;
@@ -469,9 +469,9 @@ export interface CompanySettings {
   companyName: string;
   ownerName: string;
   defaultCurrency: Currency;
-  /** Standard VAT rate for new invoice lines — user-configured, no assumption. */
+  /** Standard VAT rate for new invoice lines, user-configured, no assumption. */
   defaultVatRate: number;
-  /** Reserve target — e.g. % of monthly revenue set aside for taxes/AVS.
+  /** Reserve target, e.g. % of monthly revenue set aside for taxes/AVS.
    *  Treated as a product hypothesis, validated by the user. */
   reservePercent: number;
   iban?: string;

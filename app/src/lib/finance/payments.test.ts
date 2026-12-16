@@ -44,7 +44,7 @@ function payment(overrides: Partial<InvoicePayment> = {}): InvoicePayment {
 
 describe("partial payments", () => {
   it("balance reflects the sum of payments via amount_paid", () => {
-    // Multiple partial payments — application aggregates them via Supabase trigger.
+    // Multiple partial payments, application aggregates them via Supabase trigger.
     const payments = [payment({ id: "p1", amount: 400 }), payment({ id: "p2", amount: 300 })];
     const totalPaid = payments.reduce((acc, p) => acc + p.amount, 0);
     const inv = invoice({ total: 1_000, amountPaid: totalPaid });

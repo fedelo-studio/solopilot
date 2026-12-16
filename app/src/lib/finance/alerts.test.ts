@@ -49,7 +49,7 @@ function timeEntry(overrides: Partial<TimeEntry> = {}): TimeEntry {
   };
 }
 
-/** Base args for computeAlerts — every test overrides only what it needs. */
+/** Base args for computeAlerts, every test overrides only what it needs. */
 function baseArgs(overrides: Partial<Parameters<typeof computeAlerts>[0]> = {}) {
   return {
     invoices: [],
@@ -64,7 +64,7 @@ function baseArgs(overrides: Partial<Parameters<typeof computeAlerts>[0]> = {}) 
   };
 }
 
-describe("computeAlerts — project hour budgets", () => {
+describe("computeAlerts, project hour budgets", () => {
   it("does nothing when the project has no hour budget", () => {
     const alerts = computeAlerts(baseArgs({ projects: [project({ budgetHours: undefined })] }));
     expect(alerts.filter((a) => a.type.startsWith("project_hours"))).toHaveLength(0);
@@ -106,7 +106,7 @@ describe("computeAlerts — project hour budgets", () => {
   });
 });
 
-describe("computeAlerts — project deadline approaching", () => {
+describe("computeAlerts, project deadline approaching", () => {
   it("flags a project ending within 7 days as warning", () => {
     const p = project({ endDate: format(addDays(new Date(), 5), "yyyy-MM-dd") });
     const alerts = computeAlerts(baseArgs({ projects: [p] }));
@@ -140,7 +140,7 @@ describe("computeAlerts — project deadline approaching", () => {
   });
 });
 
-describe("computeAlerts — person capacity exceeded", () => {
+describe("computeAlerts, person capacity exceeded", () => {
   it("flags a person over 100% capacity this week", () => {
     const pe = person({ weeklyCapacityHours: 10 });
     const thisMonday = format(startOfWeek(new Date(), { weekStartsOn: 1 }), "yyyy-MM-dd");
@@ -170,7 +170,7 @@ describe("computeAlerts — person capacity exceeded", () => {
   });
 });
 
-describe("computeAlerts — unbilled time going stale", () => {
+describe("computeAlerts, unbilled time going stale", () => {
   it("flags unbilled billable time older than 14 days on an hourly project", () => {
     const p = project({ billingType: "hourly" });
     const alerts = computeAlerts(

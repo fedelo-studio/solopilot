@@ -15,17 +15,17 @@ import {
 import { setDealStage } from "@/app/actions/deals";
 import { DEAL_STAGES, DEAL_STAGE_LABELS, type DealStage } from "@/types/domain";
 
-/** Inline stage menu — the cockpit-level shortcut for "qualifier un lead".
+/** Inline stage menu, the cockpit-level shortcut for "qualifier un lead".
  *  Renders the current stage as the trigger (a badge with a chevron), opens
  *  a dropdown with every stage, and commits via `setDealStage`. No form,
- *  no navigation — single click to move the deal across the pipeline.
+ *  no navigation, single click to move the deal across the pipeline.
  *
  *  Placed on every <DealCard> AND on the pipeline detail page so the user
  *  never has to open an edit form just to change a stage. */
 interface DealStageMenuProps {
   dealId: string;
   stage: DealStage;
-  /** Visual size — sm fits on a kanban card, md on a detail page. */
+  /** Visual size, sm fits on a kanban card, md on a detail page. */
   size?: "sm" | "md";
   /** Stop propagation when the trigger is clicked (used on cards wrapped by a link). */
   stopPropagation?: boolean;
@@ -62,7 +62,7 @@ export function DealStageMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Changer l'étape du deal — actuellement ${DEAL_STAGE_LABELS[stage]}`}
+        aria-label={`Changer l'étape du deal, actuellement ${DEAL_STAGE_LABELS[stage]}`}
         onClick={(e) => {
           if (stopPropagation) e.stopPropagation();
         }}

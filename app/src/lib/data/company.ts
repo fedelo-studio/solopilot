@@ -18,7 +18,7 @@ function rowToCompany(row: Record<string, unknown>): CompanySettings {
   };
 }
 
-/** Crude heuristic — onboarding is "done" once the user has changed the default
+/** Crude heuristic, onboarding is "done" once the user has changed the default
  *  company name set by the auth trigger ('Mon studio'). This lets us redirect
  *  first-time users to /bienvenue without forcing a dedicated flag column. */
 export function isOnboarded(settings: CompanySettings): boolean {

@@ -12,7 +12,7 @@ interface FormFieldProps {
   className?: string;
 }
 
-/** Lightweight field wrapper — label + control + hint/error.
+/** Lightweight field wrapper, label + control + hint/error.
  *  We deliberately avoid react-hook-form here; native form data + Zod
  *  validation on the server is enough for this scale. */
 export function FormField({

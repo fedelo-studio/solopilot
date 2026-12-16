@@ -113,7 +113,7 @@ export function BudgetForm({ budget, categories }: Props) {
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Optionnel — pourquoi ce plafond, etc."
+              placeholder="Optionnel, pourquoi ce plafond, etc."
             />
           </FormField>
         </CardContent>

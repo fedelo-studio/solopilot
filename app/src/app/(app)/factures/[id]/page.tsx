@@ -100,7 +100,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
         }
       />
 
-      {/* Top metrics — total / paid / balance / due */}
+      {/* Top metrics, total / paid / balance / due */}
       <div className="mb-6 grid gap-4 md:grid-cols-4">
         <Snapshot label="Total TTC" value={invoice.total} />
         <Snapshot label="Encaissé" value={invoice.amountPaid} tone="confirmed" />
@@ -113,12 +113,12 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        {/* Lines + payments — left, 2 cols */}
+        {/* Lines + payments, left, 2 cols */}
         <div className="space-y-4 lg:col-span-2">
           <Card>
             <CardHeader>
               <CardTitle>Lignes</CardTitle>
-              <CardDescription>{invoice.lines.length} ligne(s) — TVA calculée par ligne.</CardDescription>
+              <CardDescription>{invoice.lines.length} ligne(s), TVA calculée par ligne.</CardDescription>
             </CardHeader>
             <CardContent className="p-0">
               <Table>
@@ -195,7 +195,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
                         <TableCell>
                           <Badge variant="confirmed">{PAYMENT_METHOD_LABELS[p.method]}</Badge>
                         </TableCell>
-                        <TableCell className="text-muted-foreground">{p.notes ?? "—"}</TableCell>
+                        <TableCell className="text-muted-foreground">{p.notes ?? "–"}</TableCell>
                         <TableCell className="text-right">
                           <Money amount={p.amount} className="text-confirmed" />
                         </TableCell>
@@ -282,7 +282,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
 
       <p className="mt-6 text-xs text-muted-foreground">
         Le statut <em>payé</em> est calculé automatiquement quand la somme des paiements atteint
-        le total TTC. La TVA appliquée par ligne reste une hypothèse produit — à valider avec un
+        le total TTC. La TVA appliquée par ligne reste une hypothèse produit, à valider avec un
         comptable.
       </p>
     </div>

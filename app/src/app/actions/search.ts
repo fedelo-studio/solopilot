@@ -81,7 +81,7 @@ export async function searchIndex(): Promise<SearchHit[]> {
       kind: "invoice",
       id: i.id,
       title: `Facture #${i.number}`,
-      subtitle: `${client?.name ?? "—"} · ${INVOICE_STATUS_LABELS[liveStatus(i)]}`,
+      subtitle: `${client?.name ?? "–"} · ${INVOICE_STATUS_LABELS[liveStatus(i)]}`,
       href: `/factures/${i.id}`,
     });
   }
@@ -92,7 +92,7 @@ export async function searchIndex(): Promise<SearchHit[]> {
       kind: "quote",
       id: q.id,
       title: `Devis ${q.number}`,
-      subtitle: `${client?.name ?? "—"} · ${QUOTE_STATUS_LABELS[q.status]}`,
+      subtitle: `${client?.name ?? "–"} · ${QUOTE_STATUS_LABELS[q.status]}`,
       href: `/devis/${q.id}`,
     });
   }

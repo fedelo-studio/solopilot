@@ -42,7 +42,7 @@ export default async function EquipePage() {
       <PageHeader
         eyebrow="Équipe"
         title="Équipe"
-        description="Le roster des personnes qui suivent du temps sur tes projets — toi-même ou des sous-traitant·e·s. Pas de comptes ni de connexions créés ici."
+        description="Le roster des personnes qui suivent du temps sur tes projets, toi-même ou des sous-traitant·e·s. Pas de comptes ni de connexions créés ici."
         actions={<PersonFormDialog />}
       />
 

@@ -30,7 +30,7 @@ export function OnboardingWizard({ initial }: { initial: CompanySettings }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
-  // Step 1 — company
+  // Step 1, company
   const [companyName, setCompanyName] = useState(
     initial.companyName === "Mon studio" ? "" : initial.companyName,
   );
@@ -38,12 +38,12 @@ export function OnboardingWizard({ initial }: { initial: CompanySettings }) {
   const [vatRate, setVatRate] = useState(initial.defaultVatRate);
   const [reservePercent, setReservePercent] = useState(initial.reservePercent);
 
-  // Step 2 — first account
+  // Step 2, first account
   const [accountName, setAccountName] = useState("Compte courant principal");
   const [accountKind, setAccountKind] = useState<"bank" | "cash" | "savings">("bank");
   const [initialBalance, setInitialBalance] = useState<number>(0);
 
-  // Step 3 — first client
+  // Step 3, first client
   const [clientName, setClientName] = useState("");
   const [clientEmail, setClientEmail] = useState("");
 
@@ -80,7 +80,7 @@ export function OnboardingWizard({ initial }: { initial: CompanySettings }) {
   async function handleClientSubmit() {
     setError(null);
     if (!clientName.trim()) {
-      // Allow skipping — go straight to dashboard.
+      // Allow skipping, go straight to dashboard.
       router.push("/dashboard");
       return;
     }
@@ -214,7 +214,7 @@ export function OnboardingWizard({ initial }: { initial: CompanySettings }) {
               <Input
                 value={accountName}
                 onChange={(e) => setAccountName(e.target.value)}
-                placeholder="Compte courant — PostFinance"
+                placeholder="Compte courant, PostFinance"
                 required
                 autoFocus
               />

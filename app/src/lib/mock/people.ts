@@ -23,7 +23,7 @@ const seed: Person[] = [
     billableRate: 95,
     weeklyCapacityHours: 20,
     isActive: true,
-    notes: "Illustration — sous-traitante freelance.",
+    notes: "Illustration, sous-traitante freelance.",
     createdAt: tsOffset(-90),
   },
   {
@@ -35,7 +35,7 @@ const seed: Person[] = [
     billableRate: 110,
     weeklyCapacityHours: 15,
     isActive: true,
-    notes: "Développement front — sous-traitant freelance.",
+    notes: "Développement front, sous-traitant freelance.",
     createdAt: tsOffset(-60),
   },
 ];

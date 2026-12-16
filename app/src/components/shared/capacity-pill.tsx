@@ -17,7 +17,7 @@ const CAPACITY_VARIANT: Record<CapacityBand, "confirmed" | "probable" | "warning
   no_data: "hypothetical",
 };
 
-/** Workload indicator for a person's current-week capacity — reuses the
+/** Workload indicator for a person's current-week capacity, reuses the
  *  existing Badge tones (no new color tokens), same idea as the margin-percent
  *  ternary already used in /rapports. */
 export function CapacityPill({ band }: { band: CapacityBand }) {

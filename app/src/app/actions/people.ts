@@ -127,6 +127,6 @@ export async function deletePerson(id: string): Promise<ActionResult> {
     id,
     paths: ["/equipe"],
     fkMessage:
-      "Cette personne a des entrées de temps associées — désactive-la plutôt que de la supprimer.",
+      "Cette personne a des entrées de temps associées, désactive-la plutôt que de la supprimer.",
   });
 }

@@ -79,7 +79,7 @@ export function PersonFormDialog({ person, trigger }: Props) {
         <DialogHeader>
           <DialogTitle>{isEdit ? "Modifier la personne" : "Nouvelle personne"}</DialogTitle>
           <DialogDescription>
-            Nom, tarifs et capacité hebdomadaire — pas de compte ni de connexion créés. Utile pour
+            Nom, tarifs et capacité hebdomadaire, pas de compte ni de connexion créés. Utile pour
             toi-même ou pour un·e sous-traitant·e dont tu suis le temps et le coût.
           </DialogDescription>
         </DialogHeader>

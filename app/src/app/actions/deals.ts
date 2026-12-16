@@ -140,7 +140,7 @@ export async function updateDeal(
   return ok(null);
 }
 
-/* Lightweight stage-change action — used by the pipeline kanban for the
+/* Lightweight stage-change action, used by the pipeline kanban for the
  * "Qualifier / Proposition / Négociation / Gagné / Perdu" quick action.
  * Does not require re-submitting the full deal form. */
 const DealStageSchema = z.object({
