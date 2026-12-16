@@ -24,4 +24,4 @@ export { getBudgets, getBudgetById } from "./budgets";
 export { getAccounts, getAccountById, getTransactions } from "./accounts";
 export { getAlerts } from "./alerts";
 export { getCompanySettings, isOnboarded } from "./company";
-export { getStudioProjects, getStudioProject, getStudioDecisions, getJournal } from "./pilotage";
+export { getStudioProjects, getStudioProject, getStudioDecisions, getJournal, getRecentJournal } from "./pilotage";

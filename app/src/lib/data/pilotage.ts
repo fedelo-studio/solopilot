@@ -106,3 +106,20 @@ export async function getJournal(slug: string, limit = 12): Promise<JournalEntry
   if (error) throw error;
   return (data ?? []).map(rowToJournal);
 }
+
+/** Latest journal lines across every project, newest first. */
+export async function getRecentJournal(limit = 6): Promise<JournalEntry[]> {
+  if (!isLive) {
+    return [...mockJournal].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, limit);
+  }
+  const supabase = await createServerSupabase();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("studio_journal")
+    .select("*")
+    .order("entry_date", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(Math.min(Math.max(limit, 1), 50));
+  if (error) throw error;
+  return (data ?? []).map(rowToJournal);
+}

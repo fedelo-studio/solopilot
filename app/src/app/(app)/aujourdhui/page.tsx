@@ -3,15 +3,20 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { PageHeader } from "@/components/shared/page-header";
 import { ActionPill } from "@/components/pilotage/status-pill";
 import { StepsTable } from "@/components/pilotage/steps-table";
-import { getStudioDecisions, getStudioProjects } from "@/lib/data";
+import { getRecentJournal, getStudioDecisions, getStudioProjects } from "@/lib/data";
 import { countByStatus, isOverdue, mostUrgent, upcomingSteps } from "@/lib/pilotage";
-import { longNowInZurich, shortDate, todayInZurich } from "@/lib/pilotage/dates";
+import { journalDate, longNowInZurich, shortDate, todayInZurich } from "@/lib/pilotage/dates";
 
 export const metadata = { title: "Aujourd’hui · Pilote" };
 export const dynamic = "force-dynamic";
 
 export default async function AujourdhuiPage() {
-  const [projects, decisions] = await Promise.all([getStudioProjects(), getStudioDecisions()]);
+  const [projects, decisions, recent] = await Promise.all([
+    getStudioProjects(),
+    getStudioDecisions(),
+    getRecentJournal(6),
+  ]);
+  const projectName = new Map(projects.map((p) => [p.id, p.name]));
   const today = todayInZurich();
   const counts = countByStatus(projects);
   const active = projects.filter((p) => p.status === "En cours");
@@ -40,11 +45,9 @@ export default async function AujourdhuiPage() {
       ) : null}
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <section aria-labelledby="decisions" className="rounded-card bg-muted/50 p-5">
-          <h2 id="decisions" className="text-base font-medium">À toi de trancher</h2>
-          {decisions.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">Rien n’attend ta décision.</p>
-          ) : (
+        {decisions.length > 0 ? (
+          <section aria-labelledby="decisions" className="rounded-card bg-muted/50 p-5">
+            <h2 id="decisions" className="text-base font-medium">À toi de trancher</h2>
             <ul className="mt-3 divide-y divide-border">
               {decisions.map((d) => (
                 <li key={d.id} className="flex items-start justify-between gap-4 py-3">
@@ -61,8 +64,34 @@ export default async function AujourdhuiPage() {
                 </li>
               ))}
             </ul>
-          )}
-        </section>
+          </section>
+        ) : (
+          <section aria-labelledby="activite" className="rounded-card bg-muted/50 p-5">
+            <h2 id="activite" className="text-base font-medium">Dernière activité</h2>
+            {recent.length === 0 ? (
+              <p className="mt-3 text-sm text-muted-foreground">Aucune entrée de journal pour l’instant.</p>
+            ) : (
+              <ul className="mt-3 divide-y divide-border">
+                {recent.map((e) => (
+                  <li key={e.id} className="grid grid-cols-[4.5rem_1fr] gap-4 py-3 text-sm">
+                    <time dateTime={e.date} className="tabular-nums text-muted-foreground">
+                      {journalDate(e.date)}
+                    </time>
+                    <div className="min-w-0">
+                      <Link
+                        href={`/studio/${e.projectId}`}
+                        className="font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {projectName.get(e.projectId) ?? e.projectId}
+                      </Link>
+                      <p className="text-ink-2">{e.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
 
         <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
           <Kpi label="Projets en cours" value={counts["En cours"]} hint={`dont ${activeClients} clients actifs`} />
