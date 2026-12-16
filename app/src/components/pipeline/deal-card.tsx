@@ -32,7 +32,7 @@ export function DealCard({ deal, client, className }: DealCardProps) {
         <DealRowActions dealId={deal.id} title={deal.title} />
       </div>
       <p className="mt-1 text-xs text-muted-foreground">
-        {client?.name ?? <span className="italic">Prospect direct</span>}
+        {client?.name ?? <span>Prospect direct</span>}
       </p>
 
       {/* Inline stage menu — one click to qualify / propose / negotiate / close. */}

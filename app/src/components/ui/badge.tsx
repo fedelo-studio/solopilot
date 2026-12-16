@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
   // self-start prevents flex-column parents from stretching the badge to full width
-  "inline-flex w-fit self-start items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide leading-none transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  "inline-flex w-fit self-start items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-none transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
   {
     variants: {
       variant: {

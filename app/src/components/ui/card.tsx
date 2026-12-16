@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * `interactive` adds hover affordance + focus ring for cards that act as links.
  * Use sparingly: a card should only look interactive if it actually navigates. */
 const cardVariants = cva(
-  "rounded-lg border border-border bg-card text-card-foreground shadow-card",
+  "rounded-card bg-card text-card-foreground shadow-card",
   {
     variants: {
       interactive: {
@@ -17,7 +17,7 @@ const cardVariants = cva(
         default: "",
         muted: "bg-muted/30",
         // Used to flag a hot/urgent card (e.g. an overdue invoice card)
-        hot: "border-hot/30 shadow-hot",
+        hot: "shadow-card",
       },
     },
     defaultVariants: { interactive: false, tone: "default" },

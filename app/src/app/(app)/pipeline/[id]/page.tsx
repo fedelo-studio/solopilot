@@ -66,7 +66,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
                 <ExternalLink className="h-3 w-3 opacity-60" />
               </Link>
             ) : (
-              <span className="text-xs italic text-muted-foreground">Prospect direct</span>
+              <span className="text-xs text-muted-foreground">Prospect direct</span>
             )}
           </span>
         }

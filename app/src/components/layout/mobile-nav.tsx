@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Menu } from "lucide-react";
+import { ListIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -21,7 +21,7 @@ export function MobileNav() {
           className="md:hidden"
           aria-label="Ouvrir le menu"
         >
-          <Menu className="h-4 w-4" />
+          <ListIcon size={20} weight="light" aria-hidden />
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-[260px] p-0">

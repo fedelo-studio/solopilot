@@ -16,7 +16,7 @@ export default function NotFound() {
           retrouver ton activité.
         </p>
         <Button asChild>
-          <Link href="/dashboard">Retour au tableau de bord</Link>
+          <Link href="/aujourdhui">Retour à aujourd’hui</Link>
         </Button>
       </div>
     </div>

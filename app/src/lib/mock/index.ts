@@ -16,3 +16,4 @@ export { mockBudgets } from "./budgets";
 export { mockAccounts, mockTransactions } from "./accounts";
 export { mockAlerts } from "./alerts";
 export { mockCompany } from "./company";
+export { mockStudioProjects, mockStudioDecisions, mockJournal } from "./pilotage";
