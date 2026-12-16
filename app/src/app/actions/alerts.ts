@@ -1,5 +1,6 @@
 "use server";
 
+import { studioExpenses } from "@/lib/finance/expense-usage";
 import {
   getAccounts,
   getBudgets,
@@ -34,7 +35,7 @@ export async function recomputeAlerts(): Promise<ActionResult<{ created: number;
   const session = await getAuthedSession();
   if (!session.ok) return fail(session.error);
 
-  const [invoices, expenses, budgets, deals, accounts, projects, people, timeEntries] =
+  const [invoices, allExpenses, budgets, deals, accounts, projects, people, timeEntries] =
     await Promise.all([
       getInvoices(),
       getExpenses(),
@@ -45,6 +46,7 @@ export async function recomputeAlerts(): Promise<ActionResult<{ created: number;
       getPeople(),
       getTimeEntries(),
     ]);
+  const expenses = studioExpenses(allExpenses);
 
   const seeds = computeAlerts({
     invoices,

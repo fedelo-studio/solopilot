@@ -1,3 +1,4 @@
+import { studioExpenses } from "@/lib/finance/expense-usage";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import {
@@ -84,7 +85,7 @@ const PROJECT_MARGINS_COLUMNS: CsvColumn<ProjectMarginRow>[] = [
 ];
 
 export default async function RapportsPage() {
-  const [clients, invoices, expenses, categories, projects, people, tasks, timeEntries] =
+  const [clients, invoices, allExpenses, categories, projects, people, tasks, timeEntries] =
     await Promise.all([
       getClients(),
       getInvoices(),
@@ -95,6 +96,7 @@ export default async function RapportsPage() {
       getTasks(),
       getTimeEntries(),
     ]);
+  const expenses = studioExpenses(allExpenses);
 
   const summary = periodSummary(invoices, expenses, MONTHS_BACK);
   const revenue = monthlyRevenue(invoices, MONTHS_BACK);

@@ -41,3 +41,10 @@ export function recurringTotal(expenses: Expense[], month: string): number {
     .reduce((acc, e) => acc + e.amount, 0);
   return Math.round(sum * 100) / 100;
 }
+
+/** The expenses that count in the studio's figures (overview, budgets, cash
+ *  flow, reports, alerts): everything except what is marked personal.
+ *  "À vérifier" stays in until it is sorted, so nothing drops out unseen. */
+export function studioExpenses(expenses: Expense[]): Expense[] {
+  return expenses.filter((e) => e.usage !== "perso");
+}
